@@ -21,6 +21,7 @@
         <li><a href="#projects">프로젝트</a></li>
         <li><a href="#skills">역량</a></li>
         <li><a href="#activities">활동·수상</a></li>
+        <li><a href="https://github.com/trbb82349" target="_blank" rel="noopener">GitHub ↗</a></li>
       </ul>
     </nav>
   </header>
@@ -70,7 +71,8 @@
                 <span class="tag award"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v5c0 4-2 7-5 7s-5-3-5-7V3Zm0 2H3c0 4 1 6 5 6m9-6h4c0 4-1 6-5 6m-4 4v5m-4 1h8"/></svg>최우수상</span>
               </div>
               <h3 class="project-title">CareerLens: 실제 업무로 찾는 내 관심 산업 분야</h3>
-              <p class="intro">채용공고에서 뽑은 업무를 AI로 비교해 관심 산업을 추천하는 프로토타입을 만들었습니다.</p>
+              <p class="intro">채용공고에서 뽑은 업무를 AI로 비교해 관심 산업을 추천하는 팀 서비스입니다.</p>
+              <p class="role-note"><b>내 역할</b><span>팀 조사 4개 중 <strong>조사3(추천 방식)</strong>만 담당 · 서비스 전체는 BAI 팀 공동 작업</span></p>
               <dl class="metrics">
                 <div><dt>공고</dt><dd>18건</dd></div>
                 <div><dt>업무카드</dt><dd>77장</dd></div>
@@ -90,7 +92,7 @@
           </details>
         </article>
 
-        <article class="project-card" data-category="team">
+        <article class="project-card" data-category="team data">
           <div class="project-link">
             <img class="project-thumb thumb-cover" src="assets/shadow-checklist-cover.webp" alt="발표자료 표지: 새벽 해가 떠오르는 고속도로 그림 위에 '그림자를 밝히는 점검표' 제목" loading="lazy">
             <div class="project-body">
@@ -118,31 +120,23 @@
               <div><dt>결과</dt><dd>대회 분량 기준(표지 포함 <strong>15장</strong>, 초록 <strong>20줄 이내</strong>)에 맞춘 통합 발표자료와 초록을 완성했고, 이 제안으로 <strong>특별상</strong>을 받았습니다.</dd></div>
             </dl>
           </details>
-        </article>
-
-        <article class="project-card" data-category="data">
-          <div class="project-link">
-            <img class="project-thumb" src="assets/sensor-map.webp" alt="남한 고속도로를 약 3km 칸으로 나눠, 센서에 불리한 조건이 겹친 개수에 따라 노랑·주황·빨강으로 칠한 지도" loading="lazy">
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="tag">공간 데이터</span>
+          <div class="project-sub">
+            <p class="sub-label">↳ 이 프로젝트의 1단계 ‘찾는다’를 위해 직접 한 분석</p>
+            <div class="sub-card">
+              <img class="sub-thumb" src="assets/sensor-map.webp" alt="남한 고속도로를 약 3km 칸으로 나눠, 센서에 불리한 조건이 겹친 개수에 따라 노랑·주황·빨강으로 칠한 지도" loading="lazy">
+              <div class="sub-body">
+                <div class="project-meta"><span class="tag">공간 데이터</span><span class="tag">개인 분석</span></div>
+                <h4 class="sub-title">센서 취약조건 검증 우선순위 지도</h4>
+                <p class="sub-desc">Python으로 고속도로 선형·지형·한국도로공사 공공데이터를 합쳐, 역광·터널 출구·안개가 겹치는 구간을 1km 단위로 계산했습니다.</p>
+                <dl class="metrics sub-metrics">
+                  <div><dt>점검 후보</dt><dd>1,610km</dd></div>
+                  <div><dt>후보 비율</dt><dd>17.2%</dd></div>
+                  <div><dt>세 조건 중첩</dt><dd>121.6km</dd></div>
+                </dl>
+                <a class="sub-more" href="project-sensor-map.html">지도 분석 자세히 보기 →</a>
               </div>
-              <h3 class="project-title">센서 취약조건 검증 우선순위 지도</h3>
-              <p class="intro">‘그림자를 밝히는 점검표’의 첫 단계로, 역광·터널 출구·안개가 겹치는 구간을 분석했습니다.</p>
-              <dl class="metrics">
-                <div><dt>점검 후보</dt><dd>1,610km</dd></div>
-                <div><dt>후보 비율</dt><dd>17.2%</dd></div>
-                <div><dt>세 조건 중첩</dt><dd>121.6km</dd></div>
-              </dl>
-              <div class="card-actions"><a class="project-more" href="project-sensor-map.html">자세히 보기 →</a></div>
             </div>
           </div>
-          <details>
-            <summary>문제와 해결 과정</summary>
-            <span class="method">공간 분석 · 민감도 분석 · 개인</span>
-            <p class="sub-desc">Python으로 고속도로 선형·지형·한국도로공사 공공데이터를 합쳐, 역광·터널 출구·안개 조건이 겹치는 구간을 1km 단위로 계산했습니다.</p>
-              <p class="sub-desc">점검 후보 <strong>1,610km(17.2%)</strong> · 3개 조건이 모두 겹친 구간 <strong>121.6km</strong> · 역광 터널 출구 <strong>830곳 중 352곳</strong></p>
-          </details>
         </article>
 
         <article class="project-card" data-category="ai">
@@ -382,7 +376,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>© <span id="year"></span> 고서연</span>
-      <span>연락 <a href="mailto:trbb82349@inu.ac.kr">trbb82349@inu.ac.kr</a> · 마지막 수정 2026.12</span>
+      <span>연락 <a href="mailto:trbb82349@inu.ac.kr">trbb82349@inu.ac.kr</a> · GitHub <a href="https://github.com/trbb82349" target="_blank" rel="noopener">@trbb82349</a> · 마지막 수정 2026.12</span>
     </div>
   </footer>
 

@@ -23,12 +23,12 @@ function drawSurface() {
   }
   // 보조 격자와 십자 눈금
   for (let x = 60; x < 800; x += 64) {
-    line(x, 0, x, 600, "#679ed01a");
+    line(x, 0, x, 600, "#2a6f8a1c");
     for (let y = 44; y < 600; y += 64) {
-      if (x === 60) line(0, y, 800, y, "#679ed01a");
+      if (x === 60) line(0, y, 800, y, "#2a6f8a1c");
       if (x % 128 === 60 && y % 128 === 44) {
-        line(x - 3, y, x + 3, y, "#6ebdef60");
-        line(x, y - 3, x, y + 3, "#6ebdef60");
+        line(x - 3, y, x + 3, y, "#2a7fa055");
+        line(x, y - 3, x, y + 3, "#2a7fa055");
       }
     }
   }
@@ -43,10 +43,10 @@ function drawSurface() {
   }
   const yAt = (x, z) => 305 + z * 205 - height(x, z);
   const palette = ctx.createLinearGradient(130, 200, 630, 480);
-  palette.addColorStop(0, "#1897ed");
-  palette.addColorStop(.39, "#3dfff1");
-  palette.addColorStop(.7, "#20b3ff");
-  palette.addColorStop(1, "#5070ff");
+  palette.addColorStop(0, "#1c7fd0");
+  palette.addColorStop(.39, "#10b0a2");
+  palette.addColorStop(.7, "#1a92d8");
+  palette.addColorStop(1, "#4a63e0");
 
   for (let row = 0; row <= 90; row++) {
     const z = row / 90;
@@ -80,19 +80,19 @@ function drawSurface() {
   for (const [x,z,offset] of [[248,.39,59],[463,.31,50],[581,.76,120]]) {
     const y = yAt(x,z);
     ctx.setLineDash([3,4]);
-    line(x, y - offset, x, y + 110, "#b3f8ffb3");
+    line(x, y - offset, x, y + 110, "#3f8fa0a0");
     ctx.setLineDash([]);
-    dot(x, y - offset, 2, "#95ede9");
+    dot(x, y - offset, 2, "#0e9c8f");
     if (surface.clientWidth > 510) {
-      ctx.fillStyle = "#8ab6ce";
+      ctx.fillStyle = "#5b7480";
       ctx.font = "13px Consolas, monospace";
       ctx.fillText("(" + (x / 800).toFixed(2) + ", " + z.toFixed(2) + ")", x + 8, y - offset + 4);
     }
     ctx.shadowBlur = 14 * scale;
-    ctx.shadowColor = "#21fff4";
-    dot(x, y, 5, "#edffff");
+    ctx.shadowColor = "#2fd8c8";
+    dot(x, y, 5, "#ffffff");
     ctx.shadowBlur = 0;
-    ctx.strokeStyle = "#c6fffe";
+    ctx.strokeStyle = "#0e9c8f";
     ctx.beginPath();
     ctx.arc(x, y, 10, 0, 2 * Math.PI);
     ctx.stroke();
