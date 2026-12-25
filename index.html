@@ -17,6 +17,7 @@
       <a class="nav-brand" href="#top">고서연</a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">메뉴</button>
       <ul class="nav-links" id="nav-links">
+        <li><a href="#top" aria-current="location">소개</a></li>
         <li><a href="#projects">프로젝트</a></li>
         <li><a href="#skills">역량</a></li>
         <li><a href="#activities">활동·수상</a></li>
@@ -25,83 +26,40 @@
   </header>
 
   <main id="main">
-    <!-- ② 첫 화면(히어로): 누구인지 + 대표 행동 버튼 -->
-    <section class="hero wrap" id="top">
-      <div class="hero-text">
-      <p class="eyebrow">데이터과학 · AI 활용 문제 해결</p>
-      <h1 class="hero-title">문제의 <span class="hl">본질</span>부터 묻고,<br>데이터와 AI로 <span class="hl">끝까지</span> 풉니다</h1>
-      <p class="hero-lead">인천대학교 데이터과학과 1학년 고서연입니다. 주변의 불편을 직접 찾아 데이터와 AI로 푸는 서비스를 만들고, 납득할 때까지 근거를 확인합니다. 데이터 분석 역량에 산업 분야 전문성을 더한 사람으로 성장하는 것이 목표입니다.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#projects">프로젝트 보기</a>
+
+    <section class="hero" id="top">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Data Science &amp; AI</p>
+          <h1 class="hero-title">문제의 본질부터 묻고,<br><span>데이터와 AI</span>로 끝까지 풉니다.</h1>
+          <p class="hero-lead">인천대학교 데이터과학과 1학년 고서연입니다.<br>일상의 불편을 해결하는 서비스를 만들고, 끝까지 근거를 확인합니다.<br>데이터 분석 역량에 산업 분야의 전문성을 더하는 것이 목표입니다.</p>
+          <a class="btn btn-primary" href="#projects">프로젝트 보기 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+        </div>
+        <canvas class="hero-art" aria-hidden="true"></canvas>
+        <ul class="hero-stats">
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/></svg><b>8</b> 프로젝트</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v5c0 4-2 7-5 7s-5-3-5-7V3Zm0 2H3c0 4 1 6 5 6m9-6h4c0 4-1 6-5 6m-4 4v5m-4 1h8"/></svg><b>2</b> 수상</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-2c0-3 3-4 7-4s7 1 7 4v2M16 5a3.5 3.5 0 0 1 0 6.5M18 14c2 .5 4 2 4 4v2"/></svg><b>9</b> 교내·외 활동</li>
+        </ul>
       </div>
-      <ul class="hero-stats">
-        <li><b data-count="8">8</b><span>프로젝트</span></li>
-        <li><b data-count="2">2</b><span>수상</span></li>
-        <li><b data-count="9">9</b><span>교내·외 활동</span></li>
-      </ul>
-      </div>
-      <figure class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
-          <!-- 떠다니는 데이터 방울 -->
-          <circle class="float1" cx="402" cy="52" r="14" fill="#ffd9e3"/>
-          <circle class="float2" cx="18" cy="300" r="11" fill="#d6ecff"/>
-          <circle class="float3" cx="396" cy="318" r="8" fill="#fff0b8"/>
-          <path class="twinkle" d="M24 64 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#ffd36e"/>
-          <path class="twinkle" style="animation-delay:1.2s" d="M372 150 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#a99cff"/>
-          <!-- 카드 -->
-          <rect x="30" y="20" width="360" height="320" rx="28" fill="#fff" stroke="#efe8dd"/>
-          <circle cx="58" cy="46" r="5.5" fill="#ffb3c4"/><circle cx="76" cy="46" r="5.5" fill="#ffd36e"/><circle cx="94" cy="46" r="5.5" fill="#8fd6c8"/>
-          <text x="112" y="50" font-family="Consolas, monospace" font-size="12" fill="#9a94a3">seoyeon.csv</text>
-          <!-- 눈금선 -->
-          <g stroke="#f1ebe2" stroke-width="1.5" stroke-dasharray="4 6">
-            <line x1="56" y1="110" x2="364" y2="110"/><line x1="56" y1="165" x2="364" y2="165"/><line x1="56" y1="220" x2="364" y2="220"/>
-          </g>
-          <line x1="56" y1="290" x2="364" y2="290" stroke="#e6ddd0" stroke-width="2" stroke-linecap="round"/>
-          <!-- 둥근 막대 -->
-          <g>
-            <rect class="bar" x="70" y="226" width="42" height="64" rx="12" fill="#cfeee6"/>
-            <rect class="bar" x="130" y="168" width="42" height="122" rx="12" fill="#e2ddff"/>
-            <rect class="bar" x="190" y="196" width="42" height="94" rx="12" fill="#ffdcc8"/>
-            <rect class="bar" x="250" y="118" width="42" height="172" rx="12" fill="#8fd6c8"/>
-            <rect class="bar" x="310" y="152" width="42" height="138" rx="12" fill="#ffd9e3"/>
-          </g>
-          <!-- 추세선 -->
-          <path class="trend" d="M91 168 C 120 150, 135 128, 151 130 S 195 156, 211 152 S 250 88, 271 82 S 315 112, 331 110" fill="none" stroke="#2f8f83" stroke-width="3" stroke-linecap="round"/>
-          <g fill="#fff" stroke="#2f8f83" stroke-width="2.5">
-            <circle class="pt" style="animation-delay:1.0s" cx="151" cy="130" r="5"/>
-            <circle class="pt" style="animation-delay:1.3s" cx="211" cy="152" r="5"/>
-            <circle class="pt" style="animation-delay:1.6s" cx="271" cy="82" r="6" fill="#fff0b8"/>
-            <circle class="pt" style="animation-delay:1.9s" cx="331" cy="110" r="5"/>
-          </g>
-          <g class="pt" style="animation-delay:2.1s">
-            <rect x="238" y="44" width="66" height="24" rx="12" fill="#2f8f83"/>
-            <text x="271" y="60" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" font-weight="700" fill="#fff">호기심 ↑</text>
-          </g>
-          <!-- 막대 위에 앉은 데이터 콩 -->
-          <g class="mascot">
-            <path d="M91 196 q-2 -12 8 -16" stroke="#5fbfae" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-            <ellipse cx="102" cy="180" rx="8" ry="4.5" fill="#8fd6c8" transform="rotate(-25 102 180)"/>
-            <ellipse cx="91" cy="210" rx="22" ry="17" fill="#ffdcc8"/>
-            <circle cx="84" cy="207" r="2.6" fill="#3a2f2a"/><circle cx="98" cy="207" r="2.6" fill="#3a2f2a"/>
-            <ellipse cx="78" cy="214" rx="4" ry="2.4" fill="#ff9fb0" opacity=".8"/><ellipse cx="104" cy="214" rx="4" ry="2.4" fill="#ff9fb0" opacity=".8"/>
-            <path d="M87 213 q4 4 8 0" stroke="#3a2f2a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-          </g>
-          <text x="210" y="318" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#b3aab8">문제 → 데이터 → 근거 → 해결</text>
-        </svg>
-      </figure>
     </section>
 
-    <!-- ③ 프로젝트: 카드 하나 = 문제 / 맡은 일 / 결과 -->
     <section class="section wrap" id="projects">
       <div class="section-head">
-        <p class="kicker">01 · PROJECTS</p>
-        <h2>프로젝트</h2>
-        <p>문제를 어떻게 정의하고, 무엇을 했고, 어떤 결과가 나왔는지 순서로 정리했습니다.</p>
+        <div>
+          <p class="kicker">01 / Projects</p>
+          <h2>프로젝트</h2>
+        </div>
+        <div class="filters" role="group" aria-label="프로젝트 분야" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">전체</button>
+          <button type="button" data-filter="data" aria-pressed="false">데이터 분석</button>
+          <button type="button" data-filter="ai" aria-pressed="false">AI·자동화</button>
+          <button type="button" data-filter="team" aria-pressed="false">기획·협업</button>
+        </div>
       </div>
 
       <div class="project-list">
-        <!-- 카드 복사해서 늘리기: <article> ... </article> 한 덩어리가 프로젝트 1개 -->
-        <article class="project-card reveal">
+        <article class="project-card" data-category="ai team">
           <div class="project-link">
             <img class="project-thumb thumb-fill thumb-top" src="assets/careerlens-thumb.webp" alt="CareerLens 첫 화면: '지금 한 회사에서는 AI 연구과정 교육 운영을 할 사람을 찾고 있어요' 문구와 업무카드 고르기 버튼" loading="lazy">
             <div class="project-body">
@@ -109,191 +67,258 @@
                 <span class="tag">팀 프로젝트</span>
                 <span class="tag">추천 설계</span>
                 <span class="tag">AI 의미 분석</span>
-                <span class="tag award">🏆 최우수상</span>
-                <span class="method">BAI 팀 · 2026.08–11 · 조사3(추천 방식) 담당 · 데이터과학과 서비스 공모전</span>
+                <span class="tag award"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v5c0 4-2 7-5 7s-5-3-5-7V3Zm0 2H3c0 4 1 6 5 6m9-6h4c0 4-1 6-5 6m-4 4v5m-4 1h8"/></svg>최우수상</span>
               </div>
               <h3 class="project-title">CareerLens: 실제 업무로 찾는 내 관심 산업 분야</h3>
-              <dl class="project-facts">
-                <div><dt>문제</dt><dd>진로 탐색 초기의 대학생은 직무 이름만 보고는 실제로 하는 일을 같은 기준으로 비교하기 어려워, 더 알아볼 직무·산업 분야를 정하지 못합니다.</dd></div>
-                <div><dt>맡은 일</dt><dd>팀의 조사 4개 중 <strong>조사3</strong>, 사용자가 고른 업무를 직무·산업 분야 후보 1~3개로 연결하는 방법을 맡았습니다. 자료 8개를 비교 정리하고, 업무카드 추천 프로토타입을 4가지 계산 방식으로 만들어 팀에 넘겼습니다. 핵심은 <strong>AI 의미 분석 모델(다국어 Sentence-BERT)</strong>을 서버 없이 브라우저에서 돌려, 표현이 달라도 뜻이 가까운 업무끼리 묶은 것입니다.</dd></div>
-                <div><dt>결과</dt><dd>공고 18건으로 업무카드 <strong>77장</strong>·산업 분야 9개를 만들어 추천 흐름을 검증했습니다. 팀 서비스는 데이터과학과 서비스 공모전에서 <strong>최우수상</strong>을 받았습니다.</dd></div>
+              <p class="intro">채용공고에서 뽑은 업무를 AI로 비교해 관심 산업을 추천하는 프로토타입을 만들었습니다.</p>
+              <dl class="metrics">
+                <div><dt>공고</dt><dd>18건</dd></div>
+                <div><dt>업무카드</dt><dd>77장</dd></div>
+                <div><dt>산업 분야</dt><dd>9개</dd></div>
               </dl>
               <div class="card-actions"><a class="project-more" href="project-careerlens.html">자세히 보기 →</a><a class="btn-site" href="https://careerlens-shell.bai-inu.workers.dev/" target="_blank" rel="noopener">서비스 보기 ↗</a></div>
             </div>
           </div>
+          <details>
+            <summary>문제와 해결 과정</summary>
+            <span class="method">BAI 팀 · 2026.08–11 · 조사3(추천 방식) 담당 · 데이터과학과 서비스 공모전</span>
+            <dl class="project-facts">
+              <div><dt>문제</dt><dd>진로 탐색 초기의 대학생은 직무 이름만 보고는 실제로 하는 일을 같은 기준으로 비교하기 어려워, 더 알아볼 직무·산업 분야를 정하지 못합니다.</dd></div>
+              <div><dt>맡은 일</dt><dd>팀의 조사 4개 중 <strong>조사3</strong>, 사용자가 고른 업무를 직무·산업 분야 후보 1~3개로 연결하는 방법을 맡았습니다. 자료 8개를 비교 정리하고, 업무카드 추천 프로토타입을 4가지 계산 방식으로 만들어 팀에 넘겼습니다. 핵심은 <strong>AI 의미 분석 모델(다국어 Sentence-BERT)</strong>을 서버 없이 브라우저에서 돌려, 표현이 달라도 뜻이 가까운 업무끼리 묶은 것입니다.</dd></div>
+              <div><dt>결과</dt><dd>공고 18건으로 업무카드 <strong>77장</strong>·산업 분야 9개를 만들어 추천 흐름을 검증했습니다. 팀 서비스는 데이터과학과 서비스 공모전에서 <strong>최우수상</strong>을 받았습니다.</dd></div>
+            </dl>
+          </details>
         </article>
 
-        <article class="project-card reveal">
+        <article class="project-card" data-category="team">
           <div class="project-link">
             <img class="project-thumb thumb-cover" src="assets/shadow-checklist-cover.webp" alt="발표자료 표지: 새벽 해가 떠오르는 고속도로 그림 위에 '그림자를 밝히는 점검표' 제목" loading="lazy">
             <div class="project-body">
               <div class="project-meta">
                 <span class="tag">품질경영</span>
                 <span class="tag">기획</span>
-                <span class="tag award">🏆 특별상</span>
-                <span class="method">3인 팀 · 2026 추계 품질경영 아이디어 경진대회</span>
+                <span class="tag award"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v5c0 4-2 7-5 7s-5-3-5-7V3Zm0 2H3c0 4 1 6 5 6m9-6h4c0 4-1 6-5 6m-4 4v5m-4 1h8"/></svg>특별상</span>
               </div>
               <h3 class="project-title">그림자를 밝히는 점검표: 고속도로 예방시설 점검 체계</h3>
-              <dl class="project-facts">
-                <div><dt>문제</dt><dd>자율주행 시대에도 예방시설 점검은 '설치했는가'에 머물러, 차량 센서에 불리한 조건(역광·터널 출구·안개 등)에서도 제 역할을 하는지 근거를 확인하지 않았습니다.</dd></div>
-                <div><dt>맡은 일</dt><dd>세 아이디어를 '찾는다 → 확인한다 → 조치한다' 3단계 점검 체계로 묶었고, 발표자료와 초록을 만들었습니다. 근거 파일이 없는 수치는 빼고 출처가 있는 수치만 남겼습니다.</dd></div>
-                <div><dt>결과</dt><dd>대회 분량 기준(표지 포함 <strong>15장</strong>, 초록 <strong>20줄 이내</strong>)에 맞춘 통합 발표자료와 초록을 완성했고, 이 제안으로 <strong>특별상</strong>을 받았습니다.</dd></div>
+              <p class="intro">차량 센서가 취약한 조건을 찾아 시설의 성능을 검증하는 점검 절차를 설계했습니다.</p>
+              <dl class="metrics">
+                <div><dt>팀원</dt><dd>3명</dd></div>
+                <div><dt>점검 절차</dt><dd>3단계</dd></div>
+                <div><dt>발표자료</dt><dd>15장</dd></div>
               </dl>
               <div class="card-actions"><a class="project-more" href="project-shadow-checklist.html">자세히 보기 →</a><a class="btn-site" href="assets/ainu-presentation.pdf" target="_blank" rel="noopener">발표자료 PDF ↗</a></div>
             </div>
           </div>
+          <details>
+            <summary>문제와 해결 과정</summary>
+            <span class="method">3인 팀 · 2026 추계 품질경영 아이디어 경진대회</span>
+            <dl class="project-facts">
+              <div><dt>문제</dt><dd>자율주행 시대에도 예방시설 점검은 '설치했는가'에 머물러, 차량 센서에 불리한 조건(역광·터널 출구·안개 등)에서도 제 역할을 하는지 근거를 확인하지 않았습니다.</dd></div>
+              <div><dt>맡은 일</dt><dd>세 아이디어를 '찾는다 → 확인한다 → 조치한다' 3단계 점검 체계로 묶었고, 발표자료와 초록을 만들었습니다. 근거 파일이 없는 수치는 빼고 출처가 있는 수치만 남겼습니다.</dd></div>
+              <div><dt>결과</dt><dd>대회 분량 기준(표지 포함 <strong>15장</strong>, 초록 <strong>20줄 이내</strong>)에 맞춘 통합 발표자료와 초록을 완성했고, 이 제안으로 <strong>특별상</strong>을 받았습니다.</dd></div>
+            </dl>
+          </details>
         </article>
 
-        <!-- 하위(추가) 프로젝트: 위 프로젝트에 딸린 작은 카드 -->
-        <div class="project-sub reveal">
-          <p class="sub-label">↳ 이 프로젝트의 1단계 '찾는다'를 위해 직접 한 분석</p>
-          <article class="project-card sub">
-            <div class="project-link">
-              <img class="project-thumb" src="assets/sensor-map.webp" alt="남한 고속도로를 약 3km 칸으로 나눠, 센서에 불리한 조건이 겹친 개수에 따라 노랑·주황·빨강으로 칠한 지도" loading="lazy">
-              <div class="project-body">
-                <div class="project-meta">
-                  <span class="tag">공간 데이터</span>
-                  <span class="method">공간 분석 · 민감도 분석 · 개인</span>
-                </div>
-                <h3 class="project-title">센서 취약조건 검증 우선순위 지도</h3>
-                <p class="sub-desc">Python으로 고속도로 선형·지형·한국도로공사 공공데이터를 합쳐, 역광·터널 출구·안개 조건이 겹치는 구간을 1km 단위로 계산했습니다.</p>
-                <p class="sub-desc">점검 후보 <strong>1,610km(17.2%)</strong> · 3개 조건이 모두 겹친 구간 <strong>121.6km</strong> · 역광 터널 출구 <strong>830곳 중 352곳</strong></p>
-                <div class="card-actions"><a class="project-more" href="project-sensor-map.html">자세히 보기 →</a></div>
+        <article class="project-card" data-category="data">
+          <div class="project-link">
+            <img class="project-thumb" src="assets/sensor-map.webp" alt="남한 고속도로를 약 3km 칸으로 나눠, 센서에 불리한 조건이 겹친 개수에 따라 노랑·주황·빨강으로 칠한 지도" loading="lazy">
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="tag">공간 데이터</span>
               </div>
+              <h3 class="project-title">센서 취약조건 검증 우선순위 지도</h3>
+              <p class="intro">‘그림자를 밝히는 점검표’의 첫 단계로, 역광·터널 출구·안개가 겹치는 구간을 분석했습니다.</p>
+              <dl class="metrics">
+                <div><dt>점검 후보</dt><dd>1,610km</dd></div>
+                <div><dt>후보 비율</dt><dd>17.2%</dd></div>
+                <div><dt>세 조건 중첩</dt><dd>121.6km</dd></div>
+              </dl>
+              <div class="card-actions"><a class="project-more" href="project-sensor-map.html">자세히 보기 →</a></div>
             </div>
-          </article>
-        </div>
+          </div>
+          <details>
+            <summary>문제와 해결 과정</summary>
+            <span class="method">공간 분석 · 민감도 분석 · 개인</span>
+            <p class="sub-desc">Python으로 고속도로 선형·지형·한국도로공사 공공데이터를 합쳐, 역광·터널 출구·안개 조건이 겹치는 구간을 1km 단위로 계산했습니다.</p>
+              <p class="sub-desc">점검 후보 <strong>1,610km(17.2%)</strong> · 3개 조건이 모두 겹친 구간 <strong>121.6km</strong> · 역광 터널 출구 <strong>830곳 중 352곳</strong></p>
+          </details>
+        </article>
 
-        <article class="project-card reveal">
+        <article class="project-card" data-category="ai">
           <div class="project-link">
             <img class="project-thumb thumb-fill" src="assets/news-balance-intro.webp" alt="뉴스밸런스 시작 화면: '같은 뉴스, 다른 시선, 쉬운 말로' 문구와 손을 흔드는 푸딩 캐릭터" loading="lazy">
             <div class="project-body">
               <div class="project-meta">
                 <span class="tag">서비스 기획</span>
                 <span class="tag">자동화·AI</span>
-                <span class="method">웹 서비스 · 2026.09–11 · 데이터과학인의 밤 · 데이터과학과 서비스 공모전</span>
               </div>
               <h3 class="project-title">뉴스밸런스: 같은 뉴스, 다른 시선, 쉬운 말로</h3>
-              <dl class="project-facts">
-                <div><dt>문제</dt><dd>같은 사건도 언론사마다 다르게 보도되지만, 여러 기사를 직접 비교하기는 번거롭고 어려운 용어 때문에 뉴스를 멀리하게 됩니다.</dd></div>
-                <div><dt>맡은 일</dt><dd>기획부터 '수집 → 같은 사건 묶기 → 중립 요약·찬반 정리 → 용어 설명' 4단계 자동화와 공개 사이트까지 만들었습니다. GitHub Actions로 하루 두 번(오전판·오후판) 사람 손 없이 돌아갑니다.</dd></div>
-                <div><dt>결과</dt><dd>언론사 <strong>15곳</strong>의 하루 최대 <strong>600건</strong> 기사를 판마다 주요 이슈 5개로 정리했습니다. 보관된 <strong>25개 판·125개 이슈</strong>를 공개 사이트로 운영했고, 쉬운 용어 설명이 <strong>600개</strong> 쌓였습니다.</dd></div>
+              <p class="intro">같은 사건을 다룬 기사를 묶고, 서로 다른 관점과 어려운 용어를 정리하는 과정을 자동화했습니다.</p>
+              <dl class="metrics">
+                <div><dt>언론사</dt><dd>15곳</dd></div>
+                <div><dt>하루 최대</dt><dd>600건</dd></div>
+                <div><dt>보관 이슈</dt><dd>125개</dd></div>
               </dl>
               <div class="card-actions"><a class="project-more" href="project-news-balance.html">자세히 보기 →</a><a class="btn-site" href="https://trbb82349.github.io/news-balance-site/" target="_blank" rel="noopener">공개 사이트 보기 ↗</a></div>
             </div>
           </div>
+          <details>
+            <summary>문제와 해결 과정</summary>
+            <span class="method">웹 서비스 · 2026.09–11 · 데이터과학인의 밤 · 데이터과학과 서비스 공모전</span>
+            <dl class="project-facts">
+              <div><dt>문제</dt><dd>같은 사건도 언론사마다 다르게 보도되지만, 여러 기사를 직접 비교하기는 번거롭고 어려운 용어 때문에 뉴스를 멀리하게 됩니다.</dd></div>
+              <div><dt>맡은 일</dt><dd>기획부터 '수집 → 같은 사건 묶기 → 중립 요약·찬반 정리 → 용어 설명' 4단계 자동화와 공개 사이트까지 만들었습니다. GitHub Actions로 하루 두 번(오전판·오후판) 사람 손 없이 돌아갑니다.</dd></div>
+              <div><dt>결과</dt><dd>언론사 <strong>15곳</strong>의 하루 최대 <strong>600건</strong> 기사를 판마다 주요 이슈 5개로 정리했습니다. 보관된 <strong>25개 판·125개 이슈</strong>를 공개 사이트로 운영했고, 쉬운 용어 설명이 <strong>600개</strong> 쌓였습니다.</dd></div>
+            </dl>
+          </details>
         </article>
 
-        <article class="project-card reveal">
+        <article class="project-card" data-category="data">
           <div class="project-link">
             <img class="project-thumb thumb-fill thumb-top" src="assets/eda-thumb.webp" alt="오클랜드 노블 EDA 대시보드: 핵심 숫자 카드 4개(+1,804명, −548명, −1,203명, p값 0.53)와 결론 카드" loading="lazy">
             <div class="project-body">
               <div class="project-meta">
                 <span class="tag">데이터 분석</span>
                 <span class="tag">EDA·시각화</span>
-                <span class="method">AINU 과제 · 2026.11 · Python(pandas·matplotlib)</span>
               </div>
               <h3 class="project-title">EDA 분석 2건: 주장이 데이터로 맞는지 따져 보기</h3>
-              <dl class="project-facts">
-                <div><dt>문제</dt><dd>"노블 선발 경기는 관중이 더 많아 $105,650의 가치가 있다", "미국인 심사위원이 미국 와인에 유리했다" 같은 주장은 숫자 하나만 보면 그럴듯해 보입니다.</dd></div>
-                <div><dt>맡은 일</dt><dd>핵심 질문을 먼저 정하고 Claude Code와 함께 분포·이상값·집단 비교·방법별 민감도를 확인했습니다. 결과는 핵심 숫자부터 보이는 대시보드 한 장으로 정리했고, 이 순서를 <code>/eda</code> 스킬로 묶었습니다.</dd></div>
-                <div><dt>결과</dt><dd>오클랜드 관중 75경기: 평균 차이 +1,804명은 재현되지만 <strong>한 경기만 빼면 −548명</strong>으로 뒤집혀 주장의 근거가 약했습니다. 프린스턴 와인 평가 180건: 국적 편애 근거는 없었고, AI 계산 <strong>33건을 엑셀 원자료와 대조해 모두 일치</strong>했습니다.</dd></div>
+              <p class="intro">야구 관중 수와 와인 평가 데이터를 분석해 이상값과 비교 기준이 결론에 미치는 영향을 확인했습니다.</p>
+              <dl class="metrics">
+                <div><dt>관중 분석</dt><dd>75경기</dd></div>
+                <div><dt>와인 평가</dt><dd>180건</dd></div>
+                <div><dt>원자료 대조</dt><dd>33건</dd></div>
               </dl>
               <div class="card-actions"><a class="project-more" href="assets/eda-oakland-dashboard.html" target="_blank" rel="noopener">오클랜드 대시보드 ↗</a><a class="btn-site" href="assets/eda-princeton-dashboard.html" target="_blank" rel="noopener">와인 대시보드 ↗</a></div>
             </div>
           </div>
+          <details>
+            <summary>문제와 해결 과정</summary>
+            <span class="method">AINU 과제 · 2026.11 · Python(pandas·matplotlib)</span>
+            <dl class="project-facts">
+              <div><dt>문제</dt><dd>"노블 선발 경기는 관중이 더 많아 $105,650의 가치가 있다", "미국인 심사위원이 미국 와인에 유리했다" 같은 주장은 숫자 하나만 보면 그럴듯해 보입니다.</dd></div>
+              <div><dt>맡은 일</dt><dd>핵심 질문을 먼저 정하고 Claude Code와 함께 분포·이상값·집단 비교·방법별 민감도를 확인했습니다. 결과는 핵심 숫자부터 보이는 대시보드 한 장으로 정리했고, 이 순서를 <code>/eda</code> 스킬로 묶었습니다.</dd></div>
+              <div><dt>결과</dt><dd>오클랜드 관중 75경기: 평균 차이 +1,804명은 재현되지만 <strong>한 경기만 빼면 −548명</strong>으로 뒤집혀 주장의 근거가 약했습니다. 프린스턴 와인 평가 180건: 국적 편애 근거는 없었고, AI 계산 <strong>33건을 엑셀 원자료와 대조해 모두 일치</strong>했습니다.</dd></div>
+            </dl>
+          </details>
         </article>
 
-        <article class="project-card reveal">
+        <article class="project-card" data-category="ai">
           <div class="project-link">
             <img class="project-thumb thumb-fill thumb-top" src="assets/inu-notices-thumb.webp" alt="인천대 알림 모음 화면: 하늘색 머리말과 안 읽은 공지·읽은 공지·주요 공지·다른 학과 탭, 공지 카드 목록" loading="lazy">
             <div class="project-body">
               <div class="project-meta">
                 <span class="tag">웹 스크래핑</span>
                 <span class="tag">자동화</span>
-                <span class="method">개인 프로젝트 · 2026.07–현재 · 매일 자동 갱신</span>
               </div>
               <h3 class="project-title">인천대 알림 모음: 흩어진 학교 공지를 한곳에</h3>
-              <dl class="project-facts">
-                <div><dt>문제</dt><dd>학교·학과·장학·도서관 공지가 사이트마다 흩어져 있어 매번 여러 곳을 돌아봐야 하고, 다른 학과 전용 공지까지 섞여 정작 필요한 공지를 놓치기 쉬웠습니다.</dd></div>
-                <div><dt>맡은 일</dt><dd>Python으로 구조가 서로 다른 공지 게시판 4곳을 매일 모으고, 학과 키워드로 다른 학과 공지를 따로 접어 두는 휴대폰용 사이트를 만들었습니다. 새 글만 이어 붙이는 증분 수집으로 학교 서버에 부담을 줄였습니다.</dd></div>
-                <div><dt>결과</dt><dd>2026년 7월부터 매일 아침 <strong>08:07</strong>에 자동 갱신되고 있습니다. 지금 <strong>내 학과 관련 공지 336건</strong>과 <strong>다른 학과 공지 29건</strong>을 나눠 보여 줍니다.</dd></div>
+              <p class="intro">학교와 학과의 공지를 한곳에 모으고 학과별로 분류하는 모바일 사이트를 만들었습니다.</p>
+              <dl class="metrics">
+                <div><dt>게시판</dt><dd>4곳</dd></div>
+                <div><dt>관련 공지 (12/24)</dt><dd>336건</dd></div>
+                <div><dt>매일 갱신</dt><dd>08:07</dd></div>
               </dl>
               <div class="card-actions"><a class="project-more" href="project-inu-notices.html">자세히 보기 →</a><a class="btn-site" href="https://trbb82349.github.io/incheon-univ-notices" target="_blank" rel="noopener">사이트 보기 ↗</a></div>
             </div>
           </div>
+          <details>
+            <summary>문제와 해결 과정</summary>
+            <span class="method">개인 프로젝트 · 2026.07–현재 · 매일 자동 갱신</span>
+            <dl class="project-facts">
+              <div><dt>문제</dt><dd>학교·학과·장학·도서관 공지가 사이트마다 흩어져 있어 매번 여러 곳을 돌아봐야 하고, 다른 학과 전용 공지까지 섞여 정작 필요한 공지를 놓치기 쉬웠습니다.</dd></div>
+              <div><dt>맡은 일</dt><dd>Python으로 구조가 서로 다른 공지 게시판 4곳을 매일 모으고, 학과 키워드로 다른 학과 공지를 따로 접어 두는 휴대폰용 사이트를 만들었습니다. 새 글만 이어 붙이는 증분 수집으로 학교 서버에 부담을 줄였습니다.</dd></div>
+              <div><dt>결과</dt><dd>2026년 7월부터 매일 아침 <strong>08:07</strong>에 자동 갱신되고 있습니다. 2026년 12월 24일 기준 <strong>내 학과 관련 공지 336건</strong>과 <strong>다른 학과 공지 29건</strong>을 나눠 보여 줍니다.</dd></div>
+            </dl>
+          </details>
         </article>
 
-        <article class="project-card reveal">
+        <article class="project-card" data-category="team">
           <div class="project-link">
             <img class="project-thumb thumb-fill thumb-top" src="assets/bai-shared-thumb.webp" alt="bai-shared 저장소 README: 저장소에서 공유하는 것(handoffs, projects, AGENTS.md 등)과 작업하고 공유하는 순서" loading="lazy">
             <div class="project-body">
               <div class="project-meta">
                 <span class="tag">협업 체계</span>
                 <span class="tag">GitHub</span>
-                <span class="method">BAI 소모임 · 2026.09 · 저장소 설계·관리</span>
               </div>
               <h3 class="project-title">bai-shared: 동아리 AI 작업 공유 저장소</h3>
-              <dl class="project-facts">
-                <div><dt>문제</dt><dd>동아리원마다 각자 AI 에이전트로 작업해서 맥락이 대화창 안에만 남았고, 결과물을 넘기려면 회의나 메신저로 다시 설명해야 했습니다.</dd></div>
-                <div><dt>맡은 일</dt><dd>핸드오프 문서 양식과 공용 GitHub 저장소를 설계했습니다. 아이디별 폴더, 작업 브랜치 → PR → 사람 검토 후 병합 흐름, 자동 검사 3가지를 갖췄고, Git을 몰라도 AI에게 한 문장만 붙여넣으면 받아오기·공유가 되도록 안내서를 썼습니다.</dd></div>
-                <div><dt>결과</dt><dd>2주 동안 <strong>커밋 45개·PR 12개</strong>로 규칙을 다듬었고, 팀원 <strong>7명</strong>을 등록했습니다. 팀원이 직접 PR로 안내 문서를 고쳐 병합하는 흐름까지 실제로 돌아갔습니다.</dd></div>
+              <p class="intro">동아리에서 AI로 만든 결과물과 작업 과정을 함께 공유하고 검토할 수 있도록 저장소를 설계했습니다.</p>
+              <dl class="metrics">
+                <div><dt>등록 팀원</dt><dd>7명</dd></div>
+                <div><dt>커밋</dt><dd>45개</dd></div>
+                <div><dt>PR</dt><dd>12개</dd></div>
               </dl>
               <div class="card-actions"><a class="project-more" href="project-bai-shared.html">자세히 보기 →</a><a class="btn-site" href="https://github.com/trbb82349/bai-shared" target="_blank" rel="noopener">GitHub 저장소 보기 ↗</a></div>
             </div>
           </div>
+          <details>
+            <summary>문제와 해결 과정</summary>
+            <span class="method">BAI 소모임 · 2026.09 · 저장소 설계·관리</span>
+            <dl class="project-facts">
+              <div><dt>문제</dt><dd>동아리원마다 각자 AI 에이전트로 작업해서 맥락이 대화창 안에만 남았고, 결과물을 넘기려면 회의나 메신저로 다시 설명해야 했습니다.</dd></div>
+              <div><dt>맡은 일</dt><dd>핸드오프 문서 양식과 공용 GitHub 저장소를 설계했습니다. 아이디별 폴더, 작업 브랜치 → PR → 사람 검토 후 병합 흐름, 자동 검사 3가지를 갖췄고, Git을 몰라도 AI에게 한 문장만 붙여넣으면 받아오기·공유가 되도록 안내서를 썼습니다.</dd></div>
+              <div><dt>결과</dt><dd>2주 동안 <strong>커밋 45개·PR 12개</strong>로 규칙을 다듬었고, 팀원 <strong>7명</strong>을 등록했습니다. 팀원이 직접 PR로 안내 문서를 고쳐 병합하는 흐름까지 실제로 돌아갔습니다.</dd></div>
+            </dl>
+          </details>
         </article>
 
-        <article class="project-card reveal">
+        <article class="project-card" data-category="ai">
           <div class="project-link">
             <img class="project-thumb thumb-fill thumb-top" src="assets/handnote-thumb.webp" alt="손필기 변환 결과: 13주차 사회 심리 필기가 손글씨 폰트, 동그라미 친 중제목, 형광펜, 빨간 별로 한 쪽에 정리된 노트" loading="lazy">
             <div class="project-body">
               <div class="project-meta">
                 <span class="tag">AI 스킬</span>
                 <span class="tag">자동화</span>
-                <span class="method">개인 프로젝트 · 2026.10–12 · Claude Code 스킬 제작</span>
               </div>
               <h3 class="project-title">/lechandnote: 워드 필기 → 손필기 노트 변환 스킬</h3>
-              <dl class="project-facts">
-                <div><dt>문제</dt><dd>워드로 친 수업 필기를 손필기 노트처럼 정리하려면 손글씨 폰트, 제목 크기, 동그라미, 형광펜 색, 강의 사진 보정, 한 쪽 배치를 매번 하나하나 손봐야 했습니다.</dd></div>
-                <div><dt>맡은 일</dt><dd>서식 규칙을 직접 정하고 Claude Code와 함께 변환 스크립트를 만든 뒤, 말 한마디(<code>/lechandnote</code>)로 부를 수 있는 스킬로 묶었습니다. 강의 사진 보정 스킬(<code>/lecphoto</code>·<code>/stitchphoto</code>)과도 연결했습니다.</dd></div>
-                <div><dt>결과</dt><dd>6과목 수업 필기를 <strong>손필기 노트 45개</strong>로 만들었습니다. 손글씨처럼 보여도 글자 복사·검색이 됩니다. 필기마다 생긴 문제와 해결법 <strong>41건</strong>을 기록해 규칙을 다듬었습니다.</dd></div>
+              <p class="intro">워드 필기를 검색과 복사가 가능한 손필기 노트로 바꾸는 작업을 자동화했습니다.</p>
+              <dl class="metrics">
+                <div><dt>과목</dt><dd>6개</dd></div>
+                <div><dt>변환 노트</dt><dd>45개</dd></div>
+                <div><dt>개선 기록</dt><dd>41건</dd></div>
               </dl>
               <div class="card-actions"><a class="project-more" href="project-handnote.html">자세히 보기 →</a><a class="btn-site" href="assets/handnote-example.pdf" target="_blank" rel="noopener">결과 예시 PDF ↗</a></div>
             </div>
           </div>
+          <details>
+            <summary>문제와 해결 과정</summary>
+            <span class="method">개인 프로젝트 · 2026.10–12 · Claude Code 스킬 제작</span>
+            <dl class="project-facts">
+              <div><dt>문제</dt><dd>워드로 친 수업 필기를 손필기 노트처럼 정리하려면 손글씨 폰트, 제목 크기, 동그라미, 형광펜 색, 강의 사진 보정, 한 쪽 배치를 매번 하나하나 손봐야 했습니다.</dd></div>
+              <div><dt>맡은 일</dt><dd>서식 규칙을 직접 정하고 Claude Code와 함께 변환 스크립트를 만든 뒤, 말 한마디(<code>/lechandnote</code>)로 부를 수 있는 스킬로 묶었습니다. 강의 사진 보정 스킬(<code>/lecphoto</code>·<code>/stitchphoto</code>)과도 연결했습니다.</dd></div>
+              <div><dt>결과</dt><dd>6과목 수업 필기를 <strong>손필기 노트 45개</strong>로 만들었습니다. 손글씨처럼 보여도 글자 복사·검색이 됩니다. 필기마다 생긴 문제와 해결법 <strong>41건</strong>을 기록해 규칙을 다듬었습니다.</dd></div>
+            </dl>
+          </details>
         </article>
-
       </div>
     </section>
 
     <!-- ④ 역량: 제목 + 한 줄 설명 + 도구 칩 -->
     <section class="section wrap" id="skills">
       <div class="section-head">
-        <p class="kicker">02 · SKILLS</p>
+        <p class="kicker">02 / Skills</p>
         <h2>역량</h2>
       </div>
       <div class="skill-grid">
-        <div class="skill reveal">
-          <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" stroke="#1f6b62" stroke-width="2.2" fill="#fff"/><path d="M15 15l5 5" stroke="#1f6b62" stroke-width="2.4" stroke-linecap="round"/><path d="M8.5 10.5l1.6 1.6 3-3" stroke="#1f6b62" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="skill">
+          <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M8.5 10.5l1.6 1.6 3-3" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <h3>문제 정의 · 근거 확인</h3>
           <p>과제를 받으면 "진짜 문제가 무엇인지"부터 다시 묻고, 그럴듯한 주장도 원자료와 대조해 맞는지 확인합니다.</p>
           <ul class="chips"><li>문제 발굴</li><li>주장 검증</li><li>원자료 대조</li></ul>
         </div>
-        <div class="skill reveal">
-          <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="12" width="4" height="8" rx="2" fill="#9a4b26"/><rect x="10" y="7" width="4" height="13" rx="2" fill="#9a4b26"/><rect x="16" y="4" width="4" height="16" rx="2" fill="#9a4b26"/></svg></span>
+        <div class="skill">
+          <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="12" width="4" height="8" rx="2" fill="currentColor"/><rect x="10" y="7" width="4" height="13" rx="2" fill="currentColor"/><rect x="16" y="4" width="4" height="16" rx="2" fill="currentColor"/></svg></span>
           <h3>데이터 분석 · 시각화</h3>
           <p>분포·이상값·집단 비교로 데이터를 살피고, 결론이 먼저 보이는 대시보드로 정리합니다.</p>
           <ul class="chips"><li>Python</li><li>pandas</li><li>matplotlib</li><li>Excel·파워쿼리</li></ul>
         </div>
-        <div class="skill reveal">
-          <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="12" rx="5" fill="#fff" stroke="#5146a8" stroke-width="2"/><circle cx="9.5" cy="13" r="1.6" fill="#5146a8"/><circle cx="14.5" cy="13" r="1.6" fill="#5146a8"/><path d="M12 7V4" stroke="#5146a8" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="3.5" r="1.5" fill="#5146a8"/></svg></span>
+        <div class="skill">
+          <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="12" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9.5" cy="13" r="1.6" fill="currentColor"/><circle cx="14.5" cy="13" r="1.6" fill="currentColor"/><path d="M12 7V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="3.5" r="1.5" fill="currentColor"/></svg></span>
           <h3>AI 활용 · 자동화</h3>
           <p>AI 코딩 에이전트와 의미 분석 모델로 아이디어를 실제로 돌아가는 서비스·자동화로 만듭니다.</p>
           <ul class="chips"><li>Claude Code</li><li>Sentence-BERT</li><li>웹 스크래핑</li><li>GitHub Actions</li><li>HTML·CSS</li></ul>
         </div>
-        <div class="skill reveal">
-          <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="9" r="3" fill="#a33f5f"/><circle cx="15.5" cy="9" r="3" fill="#a33f5f" opacity=".6"/><path d="M3.5 19c0-3 2.2-5 5-5s5 2 5 5" fill="#a33f5f"/><path d="M10.5 19c0-3 2.2-5 5-5s5 2 5 5" fill="#a33f5f" opacity=".6"/></svg></span>
+        <div class="skill">
+          <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="9" r="3" fill="currentColor"/><circle cx="15.5" cy="9" r="3" fill="currentColor" opacity=".6"/><path d="M3.5 19c0-3 2.2-5 5-5s5 2 5 5" fill="currentColor"/><path d="M10.5 19c0-3 2.2-5 5-5s5 2 5 5" fill="currentColor" opacity=".6"/></svg></span>
           <h3>협업 · 함께 성장하기</h3>
           <p>먼저 나서서 맡고, 내 역량을 팀의 성과로 잇습니다. 팀 프로젝트로 최우수상·특별상을 받았고, 동아리 공유 저장소를 만들었습니다.</p>
           <ul class="chips"><li>팀 프로젝트</li><li>GitHub 협업</li><li>발표</li><li>문화 교류</li></ul>
@@ -304,9 +329,8 @@
     <!-- ⑤ 교내·외 활동 + 수상: 날짜 + 한 줄 -->
     <section class="section wrap" id="activities">
       <div class="section-head">
-        <p class="kicker">03 · ACTIVITIES</p>
-        <h2>교내·외 활동</h2>
-        <p>수업 밖에서 직접 해 본 일들입니다. 동아리에서 만든 프로젝트는 위 프로젝트 목록에 자세히 정리했습니다.</p>
+        <p class="kicker">03 / Activities</p>
+        <h2>활동·수상</h2>
       </div>
       <div class="exp-grid">
         <div class="exp-block">
@@ -363,5 +387,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/surface.js"></script>
 </body>
 </html>
