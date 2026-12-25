@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>/lechandnote: 워드 필기 → 손필기 노트 변환 스킬 · 고서연</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="주요 메뉴">
+      <a class="nav-brand" href="index.html">고서연</a>
+      <ul class="nav-links" id="nav-links" style="display:flex;position:static;flex-direction:row;border:0;background:none">
+        <li><a href="index.html#projects">프로젝트 목록</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap detail">
+    <a class="back" href="index.html#projects">← 프로젝트 목록</a>
+    <div class="project-meta" style="margin-top:20px">
+      <span class="tag">AI 스킬</span>
+      <span class="tag">자동화</span>
+      <span class="method">개인 프로젝트 · 2026.10–12 · Claude Code 스킬 제작</span>
+    </div>
+    <h1>/lechandnote: 워드 필기 → 손필기 노트 변환 스킬</h1>
+    <p class="hero-lead" style="margin:0">수업 시간에 워드로 빠르게 친 필기를 손글씨로 정리한 노트 PDF로 바꿔 주는 Claude Code 스킬입니다. 제가 정한 서식 규칙대로, 여러 쪽에 흩어진 필기를 가능한 한 한 쪽에 모읍니다.</p>
+    <p style="margin:16px 0 0"><a class="btn btn-primary" href="assets/handnote-example.pdf" target="_blank" rel="noopener">결과 예시 PDF 보기 ↗</a></p>
+
+    <dl class="summary-box">
+      <div><dt>문제</dt><dd>손필기 노트처럼 정리하려면 폰트·제목·동그라미·형광펜·사진 보정·배치를 매번 손으로 맞춰야 함</dd></div>
+      <div><dt>맡은 일</dt><dd>서식 규칙 설계, Claude Code와 변환 스크립트 제작, 스킬로 묶기, 사진 보정 스킬 연결</dd></div>
+      <div><dt>결과</dt><dd>6과목 손필기 노트 45개 · 글자 복사·검색 가능 · 시행착오 41건 기록</dd></div>
+    </dl>
+
+    <h2>1. 무엇이 바뀌나</h2>
+    <figure>
+      <img src="assets/handnote-compare.webp" alt="왼쪽은 13주차 사회 심리 워드 필기 6쪽, 오른쪽은 같은 내용을 손글씨 노트 1쪽으로 바꾼 결과" loading="lazy">
+      <figcaption>13주차 심리학 필기: 워드 6쪽(왼쪽) → 손필기 노트 1쪽(오른쪽)</figcaption>
+    </figure>
+    <p>필기 내용은 바꾸지 않습니다. 워드에 해 둔 형광펜·글자색·굵게·밑줄은 같은 자리에 살리고, 제목 크기에 따라 대제목·중제목·소제목 모양을 정해 손으로 정리한 노트처럼 보이게 합니다.</p>
+
+    <h2>2. 제가 정한 서식 규칙</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>워드에서</th><th>손필기 노트에서</th></tr></thead>
+        <tbody>
+          <tr><td>20pt 제목 (대제목)</td><td>맨 위 가운데. 'N주차'로 시작하면 'N주차'만 왼쪽에 떼어 타원 동그라미</td></tr>
+          <tr><td>16pt 제목 (중제목)</td><td>굵은 글씨 + 손으로 그린 동그라미 + 연한 회색 형광펜</td></tr>
+          <tr><td>13pt 제목 (소제목)</td><td>본문보다 확실히 크게</td></tr>
+          <tr><td>형광펜</td><td>같은 자리에 연한(파스텔) 색으로. 빨간 형광펜 문구는 왼쪽 위에 빨간 별 ☆</td></tr>
+          <tr><td>밑줄</td><td>한 줄·두 줄·점선·물결 등 워드와 같은 모양·색</td></tr>
+          <tr><td>칸 하나짜리 표</td><td>표 선 대신 연한 회색 네모 배경</td></tr>
+          <tr><td>칸 여러 개인 표</td><td>워드와 같은 행·열로 손으로 그은 표. 머리 칸은 굵게 + 연한 회색</td></tr>
+          <tr><td><code>(+a)</code>, <code>(+ㅁ)</code></td><td><code>+α</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>중제목 단위로 묶은 내용(챕터)들을 신문처럼 여러 단에 콜라주로 배치하고, 글씨가 가장 크게 들어가는 단 수를 계산합니다. 본문 글자가 너무 작아질 때만 쪽을 나눕니다. 중요도가 낮은 필기는 <code>덜중요</code>라고 같이 쓰면 연한 회색 종이에 최소 크기로 씁니다.</p>
+
+    <h2>3. 스킬이 하는 일</h2>
+    <ol class="steps">
+      <li><b>그림 꺼내기</b>워드에 붙인 그림을 순서대로 꺼냅니다. 한 문단에 그림이 여러 장이면 한 그림이 잘린 것인지 알려 줍니다.</li>
+      <li><b>그림 점검·보정</b>잘린 캡처는 <code>/stitchphoto</code>로 이어 붙이고, 강의 스크린을 찍은 사진은 <code>/lecphoto</code>로 반듯하고 선명하게 고칩니다. 깨끗한 캡처는 그대로 둡니다.</li>
+      <li><b>그림 속 글자 읽기</b>Windows 내장 OCR로 그림 속 글자를 읽고, AI가 그림을 직접 보며 틀린 줄을 고칩니다.</li>
+      <li><b>손필기 PDF 만들기</b>손글씨 폰트로 그린 노트 위에 눈에 보이지 않는 원문 글자를 겹쳐, 손글씨처럼 보여도 복사·검색(Ctrl+F)이 됩니다.</li>
+      <li><b>눈으로 확인</b>쪽마다 미리보기 그림을 열어 겹침·빠짐·넘침이 없는지 점검 목록대로 봅니다.</li>
+      <li><b>워드 정리</b>다 만든 워드 원본은 과목 폴더로 옮겨 둡니다.</li>
+    </ol>
+
+    <h2>4. 필기마다 고치며 다듬기</h2>
+    <p>필기 하나를 만들 때마다 생긴 문제와 해결법을 기록 파일에 남기고, 반복되는 것은 규칙과 스크립트에 반영했습니다.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>생긴 문제</th><th>해결</th></tr></thead>
+        <tbody>
+          <tr><td>손글씨 폰트에 α·『』·한자 같은 글자가 없어 빈 상자로 나옴</td><td>폰트에 없는 글자를 찾아 그 글자만 대신 폰트로 그림</td></tr>
+          <tr><td>OCR이 가운뎃점(·)을 •로, '절차'를 '절자'로 읽는 등 비슷한 글자를 틀림</td><td>자주 틀리는 유형을 정리해 두고 AI가 그림과 비교해 고친 뒤 '확인함' 표시</td></tr>
+          <tr><td>짧은 마지막 챕터 혼자 한 단을 차지해 아래가 크게 빔</td><td>소제목마다 카드를 나눠 다시 배치 (13주차 심리학: 본문 29px → 34px)</td></tr>
+          <tr><td>책 그래프에 직접 그린 빨간 동그라미를 사진 보정이 '가린 손'으로 읽고 지움</td><td>빨간 표시가 있는 사진은 손 자동 지우기를 끄고 보정</td></tr>
+          <tr><td>탭으로 들여 쓴 단계가 손필기에서 사라짐</td><td>워드의 목록 수준·들여쓰기를 읽어 같은 단계끼리 시작 위치를 맞춤</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>5. 결과</h2>
+    <div class="big-numbers">
+      <div><b>45개</b><span>손필기 노트 PDF (2026.10 ~ 12)</span></div>
+      <div><b>6과목</b><span>글이실, 기초수학, 데이터리터러시, 비즈니스프로그래밍, 서양사, 심리학</span></div>
+      <div><b>41건</b><span>필기별 문제·해결 기록</span></div>
+    </div>
+    <figure class="tall">
+      <img src="assets/handnote-after.webp" alt="13주차 사회 심리 손필기 노트 전체: 5개 챕터가 4단 콜라주로 한 쪽에 배치됨" loading="lazy">
+      <figcaption>13주차 심리학 손필기 노트 (1쪽, 4단)</figcaption>
+    </figure>
+
+    <h2>6. 남은 과제</h2>
+    <ul>
+      <li>'소제목마다 카드 나누기'처럼 자주 쓴 배치는 아직 필기별 배치 스크립트로 따로 만들고 있습니다. 스킬 기본 기능으로 넣는 것이 다음 단계입니다.</li>
+      <li>펜 색과 손글씨 폰트를 고를 수 있게 하는 기능은 아직 만들지 않았습니다.</li>
+      <li>작은 그림 속 작은 글자는 OCR이 자주 놓쳐서, 지금은 AI가 직접 다시 적는 일이 많습니다.</li>
+    </ul>
+
+    <h2>쓴 도구</h2>
+    <ul class="chips"><li>Claude Code 스킬</li><li>Python</li><li>Pillow</li><li>PyMuPDF</li><li>Windows OCR</li><li>나눔손글씨 바른히피</li></ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> 고서연</span>
+      <a href="index.html">홈으로</a>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

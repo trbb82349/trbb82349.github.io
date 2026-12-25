@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>bai-shared: 동아리 AI 작업 공유 저장소 · 고서연</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="주요 메뉴">
+      <a class="nav-brand" href="index.html">고서연</a>
+      <ul class="nav-links" id="nav-links" style="display:flex;position:static;flex-direction:row;border:0;background:none">
+        <li><a href="index.html#projects">프로젝트 목록</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap detail">
+    <a class="back" href="index.html#projects">← 프로젝트 목록</a>
+    <div class="project-meta" style="margin-top:20px">
+      <span class="tag">협업 체계</span>
+      <span class="tag">GitHub</span>
+      <span class="method">BAI 소모임(AI 동아리) · 2026.09 · 저장소 설계·관리 · 공개 저장소</span>
+    </div>
+    <h1>bai-shared: 동아리 AI 작업 공유 저장소</h1>
+    <p class="hero-lead" style="margin:0">동아리원들이 각자 AI 에이전트(Claude Code, Codex, Cursor)로 한 작업과 그 맥락을, 회의 없이 문서 한 장과 GitHub 저장소로 주고받을 수 있게 만든 공용 작업 공간입니다.</p>
+    <p style="margin:16px 0 0"><a class="btn btn-primary" href="https://github.com/trbb82349/bai-shared" target="_blank" rel="noopener">GitHub 저장소 보기 ↗</a></p>
+
+    <dl class="summary-box">
+      <div><dt>문제</dt><dd>AI 작업 맥락이 각자의 대화창에만 남고, 넘기려면 회의·메신저로 다시 설명해야 함</dd></div>
+      <div><dt>맡은 일</dt><dd>핸드오프 양식, 저장소 구조, 브랜치·PR 규칙, 자동 검사, AI용 안내서 설계·관리</dd></div>
+      <div><dt>결과</dt><dd>커밋 45개 · PR 12개 · 자동 검사 3가지 · 팀원 7명 등록</dd></div>
+    </dl>
+
+    <h2>1. 문제</h2>
+    <ul>
+      <li>동아리원 모두 AI 에이전트로 작업하지만, 무엇을 했고 왜 그렇게 정했는지는 각자의 대화창 안에만 남았습니다.</li>
+      <li>대화 전체를 넘기면 내용이 너무 많아, 받은 사람의 AI도 핵심을 못 고릅니다.</li>
+      <li>Git이 익숙하지 않은 동아리원도 많아서, 저장소를 만들어도 명령어를 모르면 쓰기 어렵습니다.</li>
+    </ul>
+
+    <h2>2. 핸드오프 문서: 대화 대신 한 장</h2>
+    <p>세션이 끝날 때 남기는 짧은 요약 양식을 먼저 만들었습니다. 원본 대화를 보지 않아도 "무엇이 끝났고, 뭐가 막혔고, 다음에 뭘 해야 하는지" 알 수 있는 것이 기준입니다.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>항목</th><th>담는 내용</th></tr></thead>
+        <tbody>
+          <tr><td>1. 기본 정보</td><td>작성자, 날짜, 프로젝트·담당 파트</td></tr>
+          <tr><td>2. 목표</td><td>이번 작업으로 끝내려던 것</td></tr>
+          <tr><td>3. 한 일과 결정한 것</td><td>결정 이유 포함</td></tr>
+          <tr><td>4. 결과물 위치</td><td>저장소 안 경로</td></tr>
+          <tr><td>5. 막힌 것·미해결 질문</td><td>다음 사람이 먼저 알아야 할 것</td></tr>
+          <tr><td>6. 다음 할 일</td><td>이어서 할 작업</td></tr>
+          <tr><td>7. 다른 파트와의 연결점</td><td>팀원 작업과 맞물리는 부분</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>제가 만든 채용공고 기반 진로 추천 프로토타입(CareerLens MVP)을 첫 작성 예시로 올렸습니다.</p>
+
+    <h2>3. 저장소 구조와 작업 흐름</h2>
+    <figure>
+      <img src="assets/bai-shared-readme.webp" alt="bai-shared 저장소 README 화면: 저장소에서 공유하는 것(폴더 구조)과 작업하고 공유하는 순서" loading="lazy">
+      <figcaption>저장소 안내(README): 공유하는 폴더 구조와 작업 순서</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><b>자기 폴더에서 작업</b>프로젝트는 <code>projects/&lt;GitHub아이디&gt;/&lt;프로젝트&gt;/</code>에 둡니다. 남의 폴더는 대신 고치지 않습니다. 이름과 아이디는 대응표(MEMBERS.md)로 찾습니다.</li>
+      <li><b>작업별 브랜치</b>최신 main에서 <code>&lt;아이디&gt;/&lt;작업이름&gt;</code> 브랜치를 만듭니다. 처음엔 사람마다 브랜치 하나를 썼다가, 작업 단위로 브랜치를 나누는 방식으로 바꿨습니다.</li>
+      <li><b>PR과 자동 검사</b>commit·push 후 main으로 PR을 엽니다. PR 양식은 변경 내용, 실행·테스트 결과, 핸드오프 요약, 보안 체크를 요구합니다.</li>
+      <li><b>사람이 검토하고 병합</b>AI는 PR까지만 열고 병합하지 않습니다. 작성자가 아닌 팀원이 실제 변경 내용을 본 뒤 병합합니다.</li>
+    </ol>
+
+    <h2>4. 공개 저장소를 위한 안전장치</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>자동 검사</th><th>막는 것</th></tr></thead>
+        <tbody>
+          <tr><td>폴더 소유권 검사</td><td>브랜치 주인과 다른 사람의 프로젝트 폴더를 함께 바꾼 PR</td></tr>
+          <tr><td>비밀값 검사</td><td>API 키·비밀번호처럼 보이는 값</td></tr>
+          <tr><td>저장소 규칙 검사</td><td>민감한 파일 이름, 잘못된 폴더 구조, README 없는 새 프로젝트</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>비밀값이 한 번 공개되면 파일을 지우는 것만으로는 부족하므로, 키를 폐기·재발급하고 운영자에게 알리도록 안내에 적었습니다.</p>
+
+    <h2>5. Git을 몰라도 쓰게</h2>
+    <ul>
+      <li><b>AI에게 붙여넣는 한 문장:</b> "이 저장소를 clone 받고 AGENTS.md 안내를 따라 핸드오프를 요약해줘"처럼 복사해서 쓰는 요청문을 README에 색깔 배지로 구분해 두었습니다.</li>
+      <li><b>에이전트 공통 안내서(AGENTS.md):</b> 받아오기, 새로 바뀐 것만 요약하기, 작업 브랜치 만들기, 프로젝트 올리기, 핸드오프 쓰기, PR 열기, 자동 검사 실패 대응까지 적었습니다. Claude Code와 Cursor도 같은 안내서를 읽도록 연결 파일을 두었습니다.</li>
+      <li><b>필요한 팀원 것만 받기:</b> 저장소 전체 대신 특정 팀원의 폴더와 핸드오프만 받아 오는 방법(sparse-checkout)을 넣었습니다.</li>
+      <li><b>바뀐 것만 요약:</b> 다시 받을 때 지난번 이후 새로 생기거나 바뀐 핸드오프만 요약하게 했습니다.</li>
+    </ul>
+
+    <h2>6. 다듬어 온 과정</h2>
+    <div class="big-numbers">
+      <div><b>45개</b><span>커밋 (2026.09.09 ~ 09.21)</span></div>
+      <div><b>12개</b><span>PR, 팀원이 직접 연 PR 포함</span></div>
+      <div><b>7명</b><span>대응표에 등록한 팀원</span></div>
+    </div>
+    <p>핸드오프 양식 하나로 시작해 → 핸드오프와 프로젝트를 한 저장소에 모으고 → 작성자 폴더로 정리하고 → PR 필수와 자동 검사를 붙이고 → 사람별 브랜치를 작업별 브랜치로 바꾸는 순서로 발전시켰습니다.</p>
+
+    <h2>7. 남은 과제</h2>
+    <ul>
+      <li>운영 원칙은 "사람 1명 이상 승인 후 병합"이지만, GitHub의 main 보호 설정에서 이를 필수로 거는 것은 관리자 설정으로 남아 있습니다.</li>
+      <li>동아리원 10명 중 아직 등록하지 않은 팀원의 이름·아이디를 확인해야 합니다.</li>
+      <li>세션이 끝나면 핸드오프를 자동으로 써 주는 스킬은 다음 단계로 남겨 두었습니다.</li>
+    </ul>
+
+    <h2>쓴 도구</h2>
+    <ul class="chips"><li>GitHub</li><li>Pull Request · CODEOWNERS</li><li>GitHub Actions</li><li>sparse-checkout</li><li>AGENTS.md / CLAUDE.md</li><li>Markdown</li></ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> 고서연</span>
+      <a href="index.html">홈으로</a>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

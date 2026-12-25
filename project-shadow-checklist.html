@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>그림자를 밝히는 점검표 · 고서연</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="주요 메뉴">
+      <a class="nav-brand" href="index.html">고서연</a>
+      <ul class="nav-links" id="nav-links" style="display:flex;position:static;flex-direction:row;border:0;background:none">
+        <li><a href="index.html#projects">프로젝트 목록</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap detail">
+    <a class="back" href="index.html#projects">← 프로젝트 목록</a>
+    <div class="project-meta" style="margin-top:20px">
+      <span class="tag">품질경영</span>
+      <span class="tag">기획</span>
+      <span class="tag award">🏆 특별상</span>
+      <span class="method">3인 팀(AINU) · 2026.10 · 2026 추계 대학(원)생 품질경영 아이디어 경진대회(한국품질경영학회)</span>
+    </div>
+    <h1>그림자를 밝히는 점검표</h1>
+    <p class="hero-lead" style="margin:0">차량 센서의 취약 조건을 반영한 고속도로 예방시설 점검 체계. 시설이 "있는지"를 넘어 "어떤 조건에서 제 역할을 하는지" 확인하는 점검 절차를 제안했습니다.</p>
+
+    <section class="deck-viewer" aria-label="발표자료">
+      <div class="deck-head">
+        <div>
+          <b>발표자료</b>
+          <span>제출본 15장 · PDF</span>
+        </div>
+        <div class="card-actions" style="margin:0">
+          <a class="btn-site" href="assets/ainu-presentation.pdf" target="_blank" rel="noopener">새 창에서 크게 보기 ↗</a>
+          <a class="btn-site" href="assets/ainu-presentation.pdf" download="그림자를-밝히는-점검표-발표자료.pdf">내려받기</a>
+        </div>
+      </div>
+      <iframe src="assets/ainu-presentation.pdf#navpanes=0&amp;view=FitH" title="그림자를 밝히는 점검표 발표자료 PDF (15장)" loading="lazy"></iframe>
+      <p class="deck-fallback">화면에 발표자료가 보이지 않으면(휴대폰 일부 브라우저) 위의 "새 창에서 크게 보기"를 눌러 주세요.</p>
+    </section>
+
+    <dl class="summary-box">
+      <div><dt>문제</dt><dd>자율주행 시대에도 예방시설 점검은 '설치했는가'에 머물러, 차량 센서에 불리한 조건(역광·터널 출구·안개 등)에서도 제 역할을 하는지 근거를 확인하지 않음</dd></div>
+      <div><dt>맡은 일</dt><dd>1단계(점검 후보 지도) 분석, 3단계 체계로 통합, 발표자료·초록 작성</dd></div>
+      <div><dt>결과</dt><dd><b>특별상 수상</b> (한국품질경영학회, 2026.11) · 15장 발표자료와 20줄 이내 초록</dd></div>
+    </dl>
+
+    <h2>1. 배경: 시설을 설치한 다음, 무엇을 확인해야 할까?</h2>
+    <p>대회 주제는 "고속도로 품질의 미래 발전 방향"이었습니다. 자율주행 차량이 늘면 이동식 경고·유도시설 같은 예방시설은 운전자 안내뿐 아니라 차로 유도, LiDAR(레이저로 주변을 재는 센서) 검지 지원, 차내 위험정보 제공까지 맡게 됩니다. 그런데 역할마다 확인할 질문이 다릅니다.</p>
+    <ul>
+      <li>누구에게 전달되어야 하는가?</li>
+      <li>어떤 날씨·거리·조명에서 필요한가?</li>
+      <li>그 조건을 확인한 시험·기록이 있는가?</li>
+    </ul>
+
+    <h2>2. 세 아이디어를 하나로</h2>
+    <p>팀원 세 명이 각자 다른 아이디어를 냈습니다. 저는 이것을 하나의 점검 흐름으로 묶어, 각 아이디어가 한 단계를 맡도록 정리했습니다.</p>
+    <ol class="steps">
+      <li><b>1 찾는다: 점검 후보 구간 (내 분석)</b>역광·터널 출구·안개 조건이 겹치는 구간을 공공데이터로 계산해 점검 후보 1,610km를 골랐습니다. <a href="project-sensor-map.html">자세히 →</a></li>
+      <li><b>2 확인한다: 조건별 시험 목록 (팀원 분석)</b>공개 실험을 다시 분석해, 평균은 좋아졌어도 낮게 나온 조건을 다음 시험 목록으로 바꿨습니다.</li>
+      <li><b>3 조치한다: 판정과 다음 행동 (팀원 제안)</b>시험 근거 상태에 따라 충족·미충족·미확인·적용범위 밖 4단계로 판정하고 다음 행동을 정합니다.</li>
+    </ol>
+    <p>보완한 뒤에는 다시 '2 확인한다'로 돌아가 같은 조건에서 재확인하도록 고리를 만들었습니다. 새 이론을 만든 것이 아니라, 기존 개념(도로 조건과 자율주행 운행 범위, 강건설계, PDCA)을 국내 고속도로 점검 절차로 구체화한 것이 우리 팀의 기여입니다.</p>
+
+    <h2>3. 단계별 핵심 근거</h2>
+    <h3 style="margin-top:20px">2 확인한다: 평균 개선 뒤에 남는 조건</h3>
+    <p>8각 드럼과 원형 드럼을 비교한 기존 실험(도시부 공사구간 모사, 50km/h, 최대 50m)을 다시 분석했습니다. 평균으로는 LiDAR 측정점이 <b>+15.7%</b> 많았지만, <b>15조건 중 5조건(모두 40~50m)</b>에서는 기존보다 낮았습니다.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>강우 \ 거리</th><th>10m</th><th>20m</th><th>30m</th><th>40m</th><th>50m</th></tr></thead>
+        <tbody>
+          <tr><th>맑음</th><td class="num">+1.7%</td><td class="num">+6.6%</td><td class="num">+6.3%</td><td class="num">−9.8%</td><td class="num">−4.1%</td></tr>
+          <tr><th>비 20mm/h</th><td class="num">+23.1%</td><td class="num">+54.5%</td><td class="num">+33.2%</td><td class="num">−8.6%</td><td class="num">−2.2%</td></tr>
+          <tr><th>비 40mm/h</th><td class="num">+17.2%</td><td class="num">+14.0%</td><td class="num">+8.8%</td><td class="num">−17.1%</td><td class="num">+20.8%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sources">한 칸 = 8각 드럼이 원형 드럼보다 측정점이 몇 % 더 찍혔는지. 측정점 수이며 인식 성공률·제동 성능이 아님. 원 실험: 김지윤·김지수(2023) 한국ITS학회논문지 22(5)</p>
+    <p>낮은 값은 바로 불합격이 아니라, 같은 조건에서 반복 시험해 재현되는지 확인할 <b>시험 과제</b>로 다뤘습니다.</p>
+
+    <h3 style="margin-top:28px">3 조치한다: 4단계 판정</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>판정</th><th>의미</th><th>다음 행동</th></tr></thead>
+        <tbody>
+          <tr><th>충족</th><td>합의된 역할·조건·기준을 충족한 근거가 있음</td><td>유지, 재검토일 기록</td></tr>
+          <tr><th>미충족</th><td>적용 범위 안에서 기준 미달 근거가 있음</td><td>보완 후 같은 조건에서 재시험</td></tr>
+          <tr><th>미확인</th><td>기준·시험·기록이 부족해 판단할 수 없음</td><td>기준 협의, 자료 확보, 시험 계획</td></tr>
+          <tr><th>적용범위 밖</th><td>명시된 적용 범위를 벗어남</td><td>해당 기능에 의존하지 않는 운영·보호 대책</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><p><b>적용 예시:</b> 광주대구선 수동터널 광주 방향 출구는 역광·터널 출구·안개 표지가 모두 겹치는 곳입니다(정면 역광 연 169시간). 이곳에 이동식 경고시설을 검토한다고 가정하면, 기존 드럼 실험은 50km/h·최대 50m 조건이라 이 구간의 성능을 입증하지 못합니다. 그래서 판정은 <b>'미확인'</b>, 다음 행동은 "실제 속도·거리·조명 조건의 시험 계획 작성"이 됩니다.</p></div>
+
+    <h2>4. 발표자료를 만들며 지킨 원칙</h2>
+    <ul>
+      <li><b>근거가 있는 수치만 사용:</b> 참고한 다른 자료의 정확도·절감률 수치는 근거 파일이 없어 넣지 않았습니다.</li>
+      <li><b>점검 후보 ≠ 위험 구간:</b> 사고 비교(역광 27 : 순광 23)에서 차이가 없어, 지도는 확인 순서로만 쓴다고 명시했습니다.</li>
+      <li><b>표현 바로잡기:</b> 현장 센서를 직접 잰 것처럼 보이지 않도록 '잰다'를 '확인한다'로 바꿨습니다.</li>
+      <li><b>'미확인'과 '작동 안 함' 구분:</b> C-ITS 수신기록 553행에 정지차량 경고가 0행이었지만, 이를 '작동 안 함'이 아닌 '미확인'으로 판정했습니다.</li>
+      <li><b>해결책과 맞지 않는 사례는 빼기:</b> 처음 중심 사례였던 사고는 제안한 조건(역광·터널·안개)에 해당하지 않아 본문에서 뺐습니다.</li>
+    </ul>
+
+    <h2>5. 확인한 성과와 남은 검증</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>현재 자료로 확인한 것</th><th>앞으로 현장에서 검증할 것</th></tr></thead>
+        <tbody>
+          <tr><td>조건 중첩 점검 후보 1,610km</td><td>후보 구간이 실제로 성능이 약한 구간을 찾는 데 도움이 되는가</td></tr>
+          <tr><td>기존 실험에서 재시험 후보 5조건</td><td>같은 조건에서 차이가 재현되는가</td></tr>
+          <tr><td>판정과 다음 행동을 잇는 규칙, 검토표 18사례 규칙 검사 일치</td><td>담당자 간 판단 일치, 업무 시간·누락이 나아지는가</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>효과 수치(사고 감소율 등)는 지금 만들지 않고, 후보·비후보 구간 비교 → 재시험 → 기존 방식과의 업무 비교 순서로 검증하자고 제안했습니다.</p>
+
+    <h2>쓴 도구</h2>
+    <ul class="chips"><li>Python</li><li>공공데이터 분석</li><li>HTML 슬라이드</li><li>Word 초록 자동 생성(docx)</li></ul>
+    <p class="sources" style="margin-top:24px">출처: 김지윤·김지수(2023) 한국ITS학회논문지 22(5) 163–181 · García 외(2022) Operational Road Section · CEDR TM4CAD · NIST 강건설계 · 한국도로공사 공개자료 · C-ITS 공개 수신기록 · OpenStreetMap</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> 고서연</span>
+      <a href="index.html">홈으로</a>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

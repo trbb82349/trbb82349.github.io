@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>인천대 알림 모음 · 고서연</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="주요 메뉴">
+      <a class="nav-brand" href="index.html">고서연</a>
+      <ul class="nav-links" id="nav-links" style="display:flex;position:static;flex-direction:row;border:0;background:none">
+        <li><a href="index.html#projects">프로젝트 목록</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap detail">
+    <a class="back" href="index.html#projects">← 프로젝트 목록</a>
+    <div class="project-meta" style="margin-top:20px">
+      <span class="tag">웹 스크래핑</span>
+      <span class="tag">자동화</span>
+      <span class="method">개인 프로젝트 · 2026.07–현재 · Python · GitHub Actions · GitHub Pages</span>
+    </div>
+    <h1>인천대 알림 모음</h1>
+    <p class="hero-lead" style="margin:0">매일 아침 조용히 챙겨 주는 공지 비서. 인천대학교 여러 사이트의 공지를 한 목록으로 모으고, 내 학과와 상관없는 공지는 따로 접어 두는 휴대폰용 웹사이트입니다.</p>
+    <p style="margin:16px 0 0"><a class="btn btn-primary" href="https://trbb82349.github.io/incheon-univ-notices" target="_blank" rel="noopener">사이트 보기 ↗</a></p>
+
+    <dl class="summary-box">
+      <div><dt>문제</dt><dd>공지가 사이트마다 흩어져 있고, 다른 학과 전용 공지가 섞여 필요한 공지를 놓침</dd></div>
+      <div><dt>맡은 일</dt><dd>기획, 게시판별 수집기, 학과 필터, 화면, 매일 자동 실행까지 혼자 제작</dd></div>
+      <div><dt>결과</dt><dd>2026.07부터 매일 08:07 자동 갱신 · 관련 공지 336건 / 다른 학과 29건</dd></div>
+    </dl>
+
+    <h2>1. 문제</h2>
+    <ul>
+      <li>학교 홈페이지 공지, 학과 공지, 학과 장학게시판, 도서관 공지가 모두 다른 사이트에 있어 매번 돌아봐야 했습니다.</li>
+      <li>학교 전체 공지에는 다른 학과·단과대 전용 공지가 많이 섞여 있어, 내게 필요한 공지가 묻혔습니다.</li>
+      <li>무엇을 이미 읽었는지, 꼭 챙겨야 할 공지가 무엇인지 따로 기억해야 했습니다.</li>
+    </ul>
+
+    <h2>2. 만든 것</h2>
+    <figure class="tall">
+      <img src="assets/inu-notices-screen.webp" alt="인천대 알림 모음 화면: 안 읽은 공지 336, 다른 학과 29 탭과 출처 태그가 붙은 공지 카드 목록" loading="lazy">
+      <figcaption>휴대폰 기준으로 만든 화면. 공지마다 출처 태그가 붙고 최신순으로 한 목록에 합쳐집니다.</figcaption>
+    </figure>
+    <ul>
+      <li><b>탭 4개:</b> 안 읽은 공지 / 읽은 공지(최근에 읽은 순) / ★ 주요 공지 / 다른 학과 공지. 잘못 걸러진 공지는 "관련 공지로 표시"로 되돌릴 수 있습니다.</li>
+      <li><b>밀어서 읽음 처리:</b> 공지 카드를 옆으로 밀면 읽음으로 넘어갑니다. 휴대폰에서는 제목 글자 위에서 밀어도 되도록 고쳤습니다.</li>
+      <li><b>출처 버튼:</b> 공지를 가져오는 사이트 목록을 펼쳐 바로 이동할 수 있습니다.</li>
+      <li><b>로그인 없이 저장:</b> 읽음·즐겨찾기 표시는 이 브라우저에만 저장되어, 서버나 개인정보 없이 동작합니다.</li>
+    </ul>
+
+    <h2>3. 수집 방식</h2>
+    <ol class="steps">
+      <li><b>처음 추가할 때</b>최근 3일 안의 글과, 제목에 적힌 신청·행사 기간이 아직 끝나지 않은 글을 모읍니다. 해당하는 글이 없는 페이지가 나오면 멈춥니다.</li>
+      <li><b>그다음부터</b>이미 모은 글은 그대로 두고 새로 올라온 글만 이어 붙입니다(증분 수집). 새 글이 없는 날에도 목록이 비지 않습니다.</li>
+      <li><b>정리</b>올라온 지 90일이 지난 공지는 자동으로 빠집니다. 다만 기간이 아직 유효한 공지는 남깁니다. 사이트당 최대 300건까지 보관합니다.</li>
+      <li><b>예의 지키기</b>학교 서버에 부담을 주지 않도록 사이트마다 요청 사이에 1초씩 쉽니다.</li>
+    </ol>
+
+    <h2>4. 사이트마다 다른 구조 풀기</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>사이트</th><th>어려웠던 점</th><th>해결</th></tr></thead>
+        <tbody>
+          <tr><td>인천대 홈페이지 공지사항</td><td>'학사공지', '일반/행사/모집'이 따로 있는 것처럼 보임</td><td>같은 글을 카테고리로 걸러 보여 주는 화면임을 확인하고 전체 공지 하나로 합쳐 중복을 없앰</td></tr>
+          <tr><td>데이터과학과 공지·장학게시판</td><td>제목 링크가 진짜 주소가 아니라 자바스크립트 클릭으로 되어 있음</td><td>글 번호가 담긴 속성값으로 글 주소를 직접 조합하는 수집기를 따로 만듦</td></tr>
+          <tr><td>학산도서관 공지사항</td><td>화면을 자바스크립트가 그려서 페이지를 받아 오면 내용이 비어 있음</td><td>화면이 뒤에서 부르는 데이터 주소(JSON API)를 찾아 직접 호출</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>5. 운영하며 해결한 문제</h2>
+    <ul>
+      <li><b>예약 실행이 며칠씩 안 돌던 문제:</b> GitHub 자체 예약 실행이 개인 저장소에서 잘 돌지 않아, 무료 외부 스케줄러(cron-job.org)가 매일 08:07에 실행 신호를 보내도록 바꿨습니다.</li>
+      <li><b>옛날 글을 통째로 긁어올 뻔한 버그:</b> 1페이지만 미리 채워 둔 사이트에서 2페이지부터 전부 새 글로 보이는 문제를 발견해, "아는 글이 하나라도 섞인 페이지에서 멈춘다"로 조건을 고쳤습니다.</li>
+      <li><b>기숙사 사이트 접속 차단:</b> 자동 실행 서버(클라우드 IP)에서만 계속 접속이 막혀, 원인을 확인한 뒤 수집 대상에서 뺐습니다.</li>
+    </ul>
+
+    <h2>6. 일부러 하지 않은 것</h2>
+    <ul>
+      <li><b>로그인 자동화:</b> 에브리타임처럼 로그인이 필요한 곳은 약관 위반과 계정 위험이 있어 글을 긁어오지 않고, 정해진 요일에 "보러 가기" 바로가기 카드만 올리도록 했습니다(현재 일시 중지).</li>
+      <li><b>AI 분석:</b> 학과 이름 키워드만으로 충분히 걸러져서 AI를 쓰지 않았습니다. API 키나 비용이 필요 없습니다.</li>
+    </ul>
+
+    <h2>7. 한계</h2>
+    <ul>
+      <li>이름이 '학부'로 끝나지만 전교생 대상인 공지처럼, 키워드 필터가 잘못 접는 경우가 있습니다. 그래서 걸러진 공지도 항상 펼쳐 볼 수 있게 했습니다.</li>
+      <li>제목 속 기간 표현은 흔한 형식만 알아봅니다.</li>
+      <li>읽음 표시는 기기끼리 동기화되지 않습니다.</li>
+    </ul>
+
+    <h2>쓴 도구</h2>
+    <ul class="chips"><li>Python</li><li>requests · BeautifulSoup</li><li>Playwright(구조 확인용)</li><li>GitHub Actions</li><li>GitHub Pages</li><li>cron-job.org</li><li>localStorage</li></ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> 고서연</span>
+      <a href="index.html">홈으로</a>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

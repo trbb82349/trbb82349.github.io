@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>뉴스밸런스 · 고서연</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="주요 메뉴">
+      <a class="nav-brand" href="index.html">고서연</a>
+      <ul class="nav-links" id="nav-links" style="display:flex;position:static;flex-direction:row;border:0;background:none">
+        <li><a href="index.html#projects">프로젝트 목록</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap detail">
+    <a class="back" href="index.html#projects">← 프로젝트 목록</a>
+    <div class="project-meta" style="margin-top:20px">
+      <span class="tag">서비스 기획</span>
+      <span class="tag">자동화·AI</span>
+      <span class="method">웹 서비스 · 2026.09–11 · 데이터과학인의 밤 · 데이터과학과 서비스 공모전 · 기획·개발(디자인 협업 1명)</span>
+    </div>
+    <h1>뉴스밸런스</h1>
+    <p class="hero-lead" style="margin:0">같은 뉴스, 다른 시선, 쉬운 말로. 여러 언론사의 하루 기사를 같은 사건끼리 묶어 언론사마다 무엇을 앞세웠는지 나란히 보여 주고, 낯선 용어는 쉬운 말로 풀어 주는 서비스입니다.</p>
+    <p style="margin:16px 0 0;display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-primary" href="https://trbb82349.github.io/news-balance-site/" target="_blank" rel="noopener">공개 사이트 보기 ↗</a></p>
+
+    <figure>
+      <img src="assets/news-balance-list.webp" alt="뉴스밸런스 목록 화면: 날짜별 오전판·오후판 탭과 AI 일러스트 썸네일이 들어간 이슈 카드">
+      <figcaption>첫 화면: 날짜별 오전판·오후판과 그날의 주요 이슈 카드</figcaption>
+    </figure>
+
+    <dl class="summary-box">
+      <div><dt>문제</dt><dd>한 언론사만 보면 그 시각에 치우치고, 여러 기사 비교는 번거롭고, 용어가 어려워 뉴스를 멀리함</dd></div>
+      <div><dt>맡은 일</dt><dd>기획, 4단계 자동화 구현, 매일 자동 운영, 공개 사이트 제작</dd></div>
+      <div><dt>결과</dt><dd>15개 언론사 · 25개 판 · 125개 이슈 · 용어 600개</dd></div>
+    </dl>
+
+    <h2>1. 누구의 어떤 문제인가</h2>
+    <p>대상은 시사 이슈를 균형 있게 알고 싶은 대학생, 그리고 용어 때문에 뉴스를 멀리해 온 대학생입니다.</p>
+    <ul>
+      <li><b>편향 노출:</b> 같은 사안도 언론사마다 다르게 보도되는데, 늘 보던 한 곳만 보면 그 시각에 그대로 노출됩니다.</li>
+      <li><b>비교 비용:</b> 여러 기사를 직접 찾아 읽고 비교하는 데 시간이 많이 들어 대부분 포기합니다.</li>
+      <li><b>용어 장벽:</b> 낯선 시사·경제 용어 때문에 기사를 읽어도 이해가 안 됩니다.</li>
+    </ul>
+
+    <h2>2. 해결 방법: 4단계 자동 정리</h2>
+    <ol class="steps">
+      <li><b>1 수집</b>15개 언론사의 그날 기사(하루 최대 600건, 본문 포함)를 따로 만든 수집 저장소에서 읽어 옵니다.</li>
+      <li><b>2 같은 사건 묶기</b>제목과 본문 앞부분의 의미가 얼마나 비슷한지(임베딩 유사도)와 날짜로 묶습니다. 지명이 서로 다르거나 애매한 묶음은 AI가 한 번 더 확인합니다.</li>
+      <li><b>3 중립 요약·찬반 정리</b>언론사 수가 많은 이슈 5개를 골라 공통 사실, 중립 수정본, 찬반이 갈리는 쟁점과 언론사별 입장을 정리합니다.</li>
+      <li><b>4 용어 설명</b>중학교 교과서 수준의 상식만 있는 성인을 기준으로, 어려운 말에 한 줄 뜻과 이 기사 속 의미를 붙여 누적 용어집에 쌓습니다.</li>
+    </ol>
+
+    <h2>3. 화면과 기능</h2>
+    <figure>
+      <img src="assets/news-balance-article.webp" alt="뉴스 한 건 페이지: 제목, 언론사 수, 관점 차이 정도, 그리고 용어에 점선 밑줄이 그어진 중립 수정본">
+      <figcaption>뉴스 한 건 페이지: 점선 밑줄이 그어진 용어를 누르면 쉬운 뜻과 이 기사에서의 의미가 나옵니다.</figcaption>
+    </figure>
+    <ul>
+      <li><b>중립 수정본 → 찬반 입장 → 중립적 해석 → 공통 사실</b> 순서로 한 이슈를 보여 줍니다. 관점 차이는 낮음·보통·높음으로 표시합니다.</li>
+      <li><b>AI 일러스트 썸네일:</b> 이슈 핵심어로 그림을 만들고 글자는 따로 얹습니다. 생성에 실패하면 분야별 아이콘으로 대신합니다.</li>
+      <li><b>푸딩 캐릭터 도우미:</b> 용어·뉴스 검색, AI로 쉽게 설명받기, 개인 메모장, 익명 자유게시판을 한곳에서 엽니다.</li>
+    </ul>
+
+    <h2>4. 중립성을 지키려고 정한 원칙</h2>
+    <ul>
+      <li>언론사의 평소 성향(진보·보수)으로 입장을 나누지 않고, <b>그 기사가 실제로 어느 쪽 근거를 중심으로 실었는지</b>로 나눴습니다.</li>
+      <li>'편파적', '균형 잡힌' 같은 평가하는 말은 쓰지 않았습니다. 찬반이 없는 사건은 <b>없는 찬반을 지어내지 않고</b> 보도 초점만 정리했습니다.</li>
+      <li>찬반 색은 정치 성향을 떠올리게 하는 파랑·빨강 대신 파스텔 초록·보라를 썼습니다.</li>
+      <li>유튜브 댓글 반응 시험에서도 언론사 성향으로 오해받기 쉬워 채널별 보기는 넣지 않았습니다.</li>
+    </ul>
+
+    <h2>5. 사람 손 없이 매일 돌아가게</h2>
+    <div class="big-numbers">
+      <div><b>하루 2번</b><span>오전판 06:40 · 오후판 17:40 (한국 시간) 자동 실행</span></div>
+      <div><b>25개 판</b><span>2026.11.03 ~ 11.26 보관본, 이슈 125개</span></div>
+      <div><b>600개</b><span>누적된 쉬운 용어 설명</span></div>
+    </div>
+    <ul>
+      <li>컴퓨터가 꺼져 있어도 GitHub Actions가 수집부터 사이트 갱신까지 돌립니다. GitHub 예약 실행이 몇 시간씩 늦는 문제는 외부 스케줄러(cron-job.org)로 제시간에 깨우도록 해결했습니다.</li>
+      <li>지난 실행보다 기사가 30건 이상 늘었을 때만 실행해, 같은 시간대에 두 번 깨워져도 AI 사용량이 늘지 않게 했습니다.</li>
+      <li>별도 유료 API 없이 운영했습니다: AI 단계는 기존 구독 계정, 게시판·검색 서버는 Cloudflare 무료 플랜, 사이트는 GitHub Pages를 썼습니다.</li>
+    </ul>
+
+    <h2>6. 한계와 다음 단계</h2>
+    <ul>
+      <li>관련은 있지만 서로 다른 사건이 한 묶음으로 이어지는 경우가 아직 있어서 묶기 기준을 더 다듬어야 합니다.</li>
+      <li>유튜브 댓글 반응 분석은 시험 단계로 두었습니다.</li>
+    </ul>
+
+    <h2>쓴 도구</h2>
+    <ul class="chips"><li>Python</li><li>임베딩 유사도</li><li>Claude Code</li><li>GitHub Actions</li><li>GitHub Pages</li><li>cron-job.org</li><li>Cloudflare Workers·D1</li><li>YouTube Data API</li><li>Codex 이미지 생성</li></ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> 고서연</span>
+      <a href="index.html">홈으로</a>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

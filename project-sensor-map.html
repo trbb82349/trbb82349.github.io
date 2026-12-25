@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>센서 취약조건 검증 우선순위 지도 · 고서연</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="주요 메뉴">
+      <a class="nav-brand" href="index.html">고서연</a>
+      <ul class="nav-links" id="nav-links" style="display:flex;position:static;flex-direction:row;border:0;background:none">
+        <li><a href="index.html#projects">프로젝트 목록</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap detail">
+    <a class="back" href="index.html#projects">← 프로젝트 목록</a>
+    <p class="sub-label" style="margin-top:16px">↳ <a href="project-shadow-checklist.html">그림자를 밝히는 점검표</a>(특별상)의 1단계 '찾는다'를 위해 직접 한 분석</p>
+    <div class="project-meta" style="margin-top:12px">
+      <span class="tag">공간 데이터</span>
+      <span class="tag">품질경영</span>
+      <span class="method">공간 분석 · 민감도 분석 · 2026.10 · 개인 분석(3인 공모전 팀의 1단계 담당)</span>
+    </div>
+    <h1>센서 취약조건 검증 우선순위 지도</h1>
+    <p class="hero-lead" style="margin:0">차량 카메라에 불리한 조건이 겹치는 고속도로 구간을 공공데이터로 계산해, 어디부터 확인할지 정하는 점검 후보 목록을 만들었습니다.</p>
+
+    <dl class="summary-box">
+      <div><dt>문제</dt><dd>센서에 불리한 조건이 어느 구간에 겹치는지 알려 주는 자료가 없음</dd></div>
+      <div><dt>맡은 일</dt><dd>데이터 수집·결합, 역광 계산, 구간별 겹침 분석, 지도 제작</dd></div>
+      <div><dt>결과</dt><dd>점검 후보 1,610km(17.2%), 3개 조건이 모두 겹친 구간 121.6km</dd></div>
+    </dl>
+
+    <h2>1. 배경과 문제 정의</h2>
+    <p>정부는 2027년 레벨4 자율주행 상용화를 목표로 고속도로 전 구간을 시범운행지구로 지정했습니다(국토교통부). 차량 카메라는 해를 정면으로 볼 때, 어두운 터널에서 밝은 바깥으로 나올 때, 안개가 낄 때 성능이 떨어질 수 있습니다. 하지만 이런 조건이 고속도로의 <b>어느 구간에 겹치는지</b> 보여 주는 자료는 없었습니다.</p>
+    <p>그래서 질문을 "어디가 위험한가"가 아니라 <b>"현장 확인을 어디부터 할 것인가"</b>로 정했습니다.</p>
+
+    <h2>2. 데이터와 방법</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>자료</th><th>쓴 곳</th></tr></thead>
+        <tbody>
+          <tr><td>OpenStreetMap 고속도로·터널 선형 (2026-05-06 기준)</td><td>도로 방향과 구간 나누기</td></tr>
+          <tr><td>지형 타일 (약 62m 해상도)</td><td>산이 해를 가리는 시간 빼기</td></tr>
+          <tr><td>한국도로공사 공개자료 6종: 도로중심선 58,846점, 터널 상세현황, 안개 표지, 사고 상세현황 2023~2025 등</td><td>공식 터널 출구, 안개 표지 위치, 사고 위치 복원</td></tr>
+          <tr><td>태양 위치 계산 (1년 전체)</td><td>구간·방향별 정면 역광 시간</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ol class="steps">
+      <li><b>조건 정의</b>정면 역광: 해 높이 0~15°, 진행 방향과 25° 이내인 시간이 연 50시간 이상 / 터널 출구: 200m 이상 공식 터널 출구 뒤 1km / 안개: 도로공사 안개 표지 2km 이내</li>
+      <li><b>역광 시간 계산</b>도로를 방향별로 나눠 1년 동안 해가 정면에 오는 시간을 세고, 15km 안의 산이 해를 가리는 시간은 뺐습니다.</li>
+      <li><b>겹침 세기</b>약 1km 구간마다 세 조건 중 몇 개가 겹치는지 세고, 2개 이상인 곳을 시범 점검 후보로 골랐습니다.</li>
+      <li><b>민감도 확인</b>역광 기준을 엄격하게 / 기본 / 느슨하게 세 가지로 바꿔 결과가 얼마나 달라지는지 함께 제시했습니다.</li>
+    </ol>
+
+    <h2>3. 결과</h2>
+    <div class="big-numbers">
+      <div><b>1,610km</b><span>9,358km 중 2개 이상 겹친 점검 후보 (17.2%)</span></div>
+      <div><b>121.6km</b><span>세 조건이 모두 겹친 구간</span></div>
+      <div><b>352 / 830곳</b><span>역광이 연 50시간 이상인 200m 이상 터널 출구</span></div>
+    </div>
+    <figure class="tall">
+      <img src="assets/sensor-map-poster.webp" alt="한반도 지형 위에 고속도로를 1km 구간별로, 겹친 조건 수(0~3개)에 따라 색을 달리해 그린 지도" loading="lazy">
+      <figcaption>구간별 겹친 조건 수. 진할수록 많이 겹친 곳이며, 세 조건이 모두 겹친 터널 출구 상위 6곳을 표시했습니다.</figcaption>
+    </figure>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>겹친 조건 수</th><th>0개</th><th>1개</th><th>2개</th><th>3개</th></tr></thead>
+        <tbody><tr><th>길이(방향별)</th><td class="num">3,424.6km</td><td class="num">4,323.5km</td><td class="num">1,488.6km</td><td class="num">121.6km</td></tr></tbody>
+      </table>
+    </div>
+    <p>역광 기준에 따라 연 50시간 이상 역광 구간은 <b>2,306km(엄격) · 4,046km(기본, 산 가림 보정) · 5,348km(느슨)</b>으로 달라집니다. 세 조건이 모두 겹친 대표 지점은 광주대구선 수동터널 광주 방향 출구(정면 역광 연 169시간, 주로 오후 5~8시), 고령터널, 서해안선 팔곡터널 목포 방향(오전 7~10시) 등입니다.</p>
+
+    <h2>4. 사고 자료로 다시 확인</h2>
+    <p>후보 구간을 '위험 구간'이라고 불러도 되는지 확인하려고, 한국도로공사 사고 자료 4,458건의 위치와 진행 방향을 도로중심선으로 되살렸습니다(3,991건, 89.5%). 그다음 같은 시각·같은 지점에서 해를 정면으로 본 방향과 등진 방향의 사고를 비교했습니다.</p>
+    <div class="note"><p>역광 27건 : 순광 23건 (비 1.17, 95% 신뢰구간 0.68~2.03). 뚜렷한 차이를 확인하지 못했습니다. 그래서 이 지도를 <b>사고 위험 순위가 아니라 현장 성능을 확인할 순서</b>로만 쓰기로 정했습니다.</p></div>
+
+    <h2>5. 한계와 다음 단계</h2>
+    <ul>
+      <li>역광 기준은 연구용 설정이며 공인 기준이 아닙니다. 맑은 날을 가정한 최대 노출 시간이고, 건물·방음벽·나무는 반영하지 않았습니다.</li>
+      <li>안개 표지 근처라는 것은 실제 안개가 관측됐다는 뜻이 아닙니다.</li>
+      <li>센서 실패를 정답으로 표시한 자료가 없어서 예측 정확도는 계산하지 않았습니다.</li>
+      <li>다음 단계: 후보 구간과 비후보 구간에서 같은 장비로 성능을 비교하고, 방음벽 위치 자료를 확보하면 레이더 조건도 추가할 수 있습니다.</li>
+    </ul>
+
+    <h2>쓴 도구</h2>
+    <ul class="chips"><li>Python</li><li>NumPy</li><li>Pillow</li><li>OpenStreetMap Overpass</li><li>태양 위치 계산</li><li>HTML 지도</li></ul>
+    <p class="sources" style="margin-top:24px">출처: 한국도로공사 공개자료(도로중심선·터널 상세현황·안개 표지·사고 상세현황 2023~2025), OpenStreetMap, AWS 지형 타일</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> 고서연</span>
+      <a href="index.html">홈으로</a>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
